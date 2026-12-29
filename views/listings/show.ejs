@@ -1,0 +1,582 @@
+<% layout("/layouts/boilerplate") %>
+
+  <%
+    /* Total reviews aur real average rating upar hi calculate karo taaki price pill aur review section dono use karein */
+    const totalReviews = listing.reviews ? listing.reviews.length : 0;
+    const avgRating = totalReviews > 0
+      ? (listing.reviews.reduce((acc, r) => acc + (r.rating || 0), 0) / totalReviews).toFixed(2)
+      : null;
+    const isGuestFav = avgRating !== null && Number(avgRating) >= 4.5;
+  %>
+
+  <div class="row justify-content-center my-4">
+    <div class="col-12 col-md-10 col-lg-8">
+
+      <!-- =========================================================
+         1. LISTING HEADER (TITLE & LOCATION)
+         ========================================================= -->
+      <h3 class="show-title mb-1">
+        <%= listing.title %>
+      </h3>
+      <p class="show-subtitle text-muted mb-3">
+        <i class="fa-solid fa-location-dot me-1 text-danger"></i>
+        <%= listing.location %>, <%= listing.country %>
+      </p>
+
+      <!-- =========================================================
+         2. AIRBNB 5-PHOTO GALLERY & DETAILS CARD
+         ========================================================= -->
+      <div class="card show-card border-0">
+        <% /* Safe fallback: naye "images" array ya purane single "image" dono ko support karega */ const
+          photos=(listing.images && listing.images.length> 0)
+          ? listing.images
+          : (listing.image && listing.image.url ? [listing.image] : []);
+          %>
+
+          <div class="airbnb-gallery-wrapper position-relative">
+            <% if (photos.length===1) { %>
+              <!-- Single Photo Layout -->
+              <img src="<%= photos[0].url %>" class="card-img-top show-img" alt="<%= listing.title %>" />
+              <% } else if (photos.length> 1) { %>
+                <!-- Airbnb 5-Photo Collage Grid -->
+                <div class="airbnb-photo-grid">
+                  <% photos.slice(0, 5).forEach((img, idx)=> { %>
+                    <div class="grid-img-item <%= idx === 0 ? 'main-photo' : '' %>" data-bs-toggle="modal"
+                      data-bs-target="#allPhotosModal">
+                      <img src="<%= img.url %>" alt="<%= listing.title %> photo <%= idx + 1 %>" />
+                    </div>
+                    <% }); %>
+                </div>
+
+                <!-- Floating "Show all photos" Button -->
+                <button type="button" class="btn show-all-photos-btn" data-bs-toggle="modal"
+                  data-bs-target="#allPhotosModal">
+                  <i class="fa-solid fa-grip me-2"></i> Show all photos
+                </button>
+                <% } %>
+          </div>
+
+          <div class="card-body px-0 pt-4">
+            <!-- Host Info Row -->
+            <% /* Host username safe check */ const hostName=listing.owner ? listing.owner.username : "staynest_host" ;
+              %>
+              <div
+                class="host-info-row d-flex align-items-center justify-content-between flex-wrap gap-3 pb-3 mb-3 border-bottom">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="host-avatar-circle">
+                    <%= hostName.charAt(0).toUpperCase() %>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-0 text-dark host-name-heading">
+                      Hosted by @<%= hostName %>
+                    </h5>
+                    <span class="text-muted small">
+                      <i class="fa-solid fa-circle-check text-primary me-1"></i>Verified StayNest Host
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Listing Description -->
+              <p class="show-description mb-4">
+                <%= listing.description %>
+              </p>
+
+              <!-- Price & Dynamic Rating / Guest Favourite Pill -->
+              <div
+                class="show-price-box d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 border-top border-bottom">
+                <div>
+                  <span class="show-price">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                  <span class="text-muted"> / night</span>
+                </div>
+
+                <a href="#reviews-section" class="show-rating-pill text-decoration-none <%= isGuestFav ? 'is-fav' : '' %>">
+                  <% if (avgRating !== null) { %>
+                    <i class="fa-solid fa-star pill-star"></i>
+                    <span class="fw-bold text-dark"><%= avgRating %></span>
+                    <span class="pill-dot">&middot;</span>
+                    <% if (isGuestFav) { %>
+                      <i class="fa-solid fa-award text-danger"></i>
+                      <span class="fw-semibold text-dark">Guest favourite</span>
+                    <% } else { %>
+                      <span class="text-muted"><%= totalReviews %> <%= totalReviews === 1 ? "review" : "reviews" %></span>
+                    <% } %>
+                  <% } else { %>
+                    <i class="fa-solid fa-sparkles text-danger"></i>
+                    <span class="fw-semibold text-dark">New Review</span>
+                  <% } %>
+                </a>
+              </div>
+
+              <!-- =========================================================
+                 2.5 BOOKING / RESERVE CARD (LIVE GST CALCULATOR)
+                 ========================================================= -->
+              <div class="booking-card-box p-4 rounded-4 border mt-4 shadow-sm bg-white">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                  <h5 class="fw-bold mb-0 text-dark">Reserve your stay</h5>
+                  <span class="text-muted small">
+                    <i class="fa-solid fa-shield-halved text-danger me-1"></i>Free cancellation
+                  </span>
+                </div>
+
+                <form action="/listings/<%= listing._id %>/book" method="POST" id="bookingForm" data-price="<%= listing.price %>">
+                  <div class="row g-2 mb-3">
+                    <div class="col-12 col-sm-4">
+                      <label for="checkIn" class="form-label small fw-semibold mb-1">Check-in</label>
+                      <input type="date" id="checkIn" name="checkIn" class="form-control airbnb-input" required />
+                    </div>
+                    <div class="col-12 col-sm-4">
+                      <label for="checkOut" class="form-label small fw-semibold mb-1">Check-out</label>
+                      <input type="date" id="checkOut" name="checkOut" class="form-control airbnb-input" required />
+                    </div>
+                    <div class="col-12 col-sm-4">
+                      <label for="guestsCount" class="form-label small fw-semibold mb-1">Guests</label>
+                      <input type="number" id="guestsCount" name="guestsCount" class="form-control airbnb-input" min="1" max="10" value="2" required />
+                    </div>
+                  </div>
+
+                  <!-- Live Price Breakdown -->
+                  <div id="priceBreakdown" class="d-none border-top pt-3 mb-3 small">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span id="nightsLabel" class="text-muted">₹0 × 0 nights</span>
+                      <span id="subtotalText" class="fw-medium">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="text-muted">Taxes &amp; GST (18%)</span>
+                      <span id="gstText" class="fw-medium">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6 text-dark">
+                      <span>Total</span>
+                      <span id="grandTotalText">₹0</span>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn add-btn-pink w-100 rounded-3 py-2 fw-semibold">
+                    <%= currUser ? "Reserve Stay" : "Log in to Reserve" %>
+                  </button>
+                </form>
+              </div>
+          </div>
+      </div>
+
+      <!-- =========================================================
+         3. OWNER ACTION BUTTONS (EDIT / DELETE)
+         ========================================================= -->
+      <% /* Sirf logged-in listing owner ko buttons dikhenge */ const isListingOwner=currUser && listing.owner &&
+        listing.owner._id && currUser._id.equals(listing.owner._id); %>
+        <% if (isListingOwner) { %>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-4 pb-4 border-bottom">
+            <a href="/listings/<%= listing._id %>/edit" class="btn airbnb-edit-btn">
+              <i class="fa-regular fa-pen-to-square me-1"></i> Edit this Listing
+            </a>
+
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="m-0">
+              <button type="submit" class="btn airbnb-delete-btn">
+                <i class="fa-regular fa-trash-can me-1"></i> Delete this Listing
+              </button>
+            </form>
+          </div>
+          <% } %>
+
+            <!-- =========================================================
+         4. REVIEWS SECTION
+         ========================================================= -->
+            <div id="reviews-section" class="w-100 mt-4 mb-5">
+                <!-- Rating Summary Header -->
+                <div class="review-summary-header d-flex align-items-center gap-3 mb-4">
+                  <% if (totalReviews> 0) { %>
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="fa-solid fa-star fs-3 text-dark"></i>
+                      <span class="display-6 fw-bold mb-0 text-dark">
+                        <%= avgRating %>
+                      </span>
+                    </div>
+                    <div class="text-muted fs-5">&middot;</div>
+                    <div class="fs-4 fw-semibold text-dark">
+                      <%= totalReviews %>
+                        <%= totalReviews===1 ? "review" : "reviews" %>
+                    </div>
+                    <% } else { %>
+                      <h4 class="fw-bold mb-0 text-dark">
+                        <i class="fa-regular fa-star me-2"></i>No reviews yet
+                      </h4>
+                      <% } %>
+                </div>
+
+                <!-- Review Form (Logged-in users) ya Login Prompt (Logged-out users) -->
+                <% if (currUser) { %>
+                  <div class="airbnb-review-form-box p-4 rounded-4 border mb-5">
+                    <h5 class="fw-bold mb-1">Share your experience</h5>
+                    <p class="text-muted small mb-3">Rate your stay and help other travellers choose better.</p>
+
+                    <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate
+                      class="needs-validation">
+                      <!-- 5-Star Rating Picker -->
+                      <div class="mb-3">
+                        <label class="form-label fw-semibold d-block mb-1">Your rating</label>
+                        <div class="star-rating-picker">
+                          <input type="radio" id="star5" name="review[rating]" value="5" checked />
+                          <label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+
+                          <input type="radio" id="star4" name="review[rating]" value="4" />
+                          <label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+
+                          <input type="radio" id="star3" name="review[rating]" value="3" />
+                          <label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+
+                          <input type="radio" id="star2" name="review[rating]" value="2" />
+                          <label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+
+                          <input type="radio" id="star1" name="review[rating]" value="1" />
+                          <label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+                        </div>
+                      </div>
+
+                      <!-- Review Comment Input -->
+                      <div class="mb-3">
+                        <label for="comment" class="form-label fw-semibold">Write a review</label>
+                        <textarea name="review[comment]" id="comment" rows="4"
+                          class="form-control airbnb-review-textarea rounded-3"
+                          placeholder="How was the cleanliness, location, and overall stay?" required></textarea>
+                        <div class="invalid-feedback">Please write a short comment before submitting.</div>
+                      </div>
+
+                      <button type="submit" class="btn btn-dark rounded-3 px-4 py-2 fw-semibold">
+                        Submit review
+                      </button>
+                    </form>
+                  </div>
+                  <% } else { %>
+                    <!-- Login Prompt Card -->
+                    <div
+                      class="login-prompt-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-5">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="login-prompt-icon">
+                          <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold mb-1 text-dark">Stayed here? Share your story!</h6>
+                          <p class="text-muted small mb-0">
+                            Log in to rate this place and help fellow travellers choose better.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <a href="/login" class="btn staynest-login-cta">Log in</a>
+                        <a href="/signup" class="btn staynest-signup-cta">Sign up</a>
+                      </div>
+                    </div>
+                    <% } %>
+
+                      <!-- All Reviews Grid -->
+                      <% if (totalReviews> 0) { %>
+                        <div class="row g-4">
+                          <% for (const review of listing.reviews) { %>
+                            <div class="col-12 col-md-6">
+                              <div class="airbnb-review-card h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                  <!-- Reviewer Info -->
+                                  <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="reviewer-avatar">
+                                      <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <div>
+                                      <h6 class="fw-bold mb-0 text-dark">
+                                        @<%= review.author ? review.author.username : "staynest_guest" %>
+                                      </h6>
+                                      <span class="text-muted small">
+                                        <%= review.createdAt ? new Date(review.createdAt).toLocaleDateString("en-IN", {
+                                          month: "long" , year: "numeric" }) : "Recent stay" %>
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <!-- Star Rating Row -->
+                                  <div class="d-flex align-items-center gap-1 my-2">
+                                    <% for (let i=1; i <=5; i++) { %>
+                                      <i
+                                        class="fa-solid fa-star review-star <%= i <= review.rating ? 'filled' : 'empty' %>"></i>
+                                      <% } %>
+                                        <span class="text-muted small ms-1 fw-medium">
+                                          <%= review.rating %>.0
+                                        </span>
+                                  </div>
+
+                                  <!-- Comment Text -->
+                                  <p class="review-comment-text mb-3">
+                                    <%= review.comment %>
+                                  </p>
+                                </div>
+
+                                <!-- Delete Button (Sirf review author ko dikhega) -->
+                                <% if (currUser && review.author && review.author._id &&
+                                  currUser._id.equals(review.author._id)) { %>
+                                  <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                    method="POST" class="mt-auto">
+                                    <button type="submit"
+                                      class="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-semibold">
+                                      <i class="fa-regular fa-trash-can me-1"></i>Delete
+                                    </button>
+                                  </form>
+                                  <% } %>
+                              </div>
+                            </div>
+                            <% } %>
+                        </div>
+                        <% } %>
+            </div>
+
+            <!-- =========================================================
+     5. WHERE YOU'LL BE (AIRBNB-STYLE MAPBOX SECTION)
+     ========================================================= -->
+            <div class="w-100 mt-4 mb-5 pt-4 border-top">
+              <h4 class="fw-bold mb-1 text-dark">Where you'll be</h4>
+              <p class="text-muted small mb-3">
+                <%= listing.location %>, <%= listing.country %>
+              </p>
+
+              <!-- Relative wrapper for floating Search Pill & Map -->
+              <div class="map-wrapper position-relative">
+                <!-- Top-Left Floating Search Bar (Real Airbnb Style) -->
+                <form class="map-search-pill" id="mapSearchForm" onsubmit="return false;">
+                  <i class="fa-solid fa-magnifying-glass text-dark"></i>
+                  <input type="text" id="mapSearchInput" placeholder="Find public transport..." autocomplete="off" />
+                </form>
+
+                <!-- Map Container -->
+                <div id="map" class="staynest-map"></div>
+              </div>
+
+              <p class="text-muted small mt-3 mb-0">
+                <i class="fa-solid fa-shield-halved me-1"></i>
+                Exact location will be provided after booking.
+              </p>
+            </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+     6. BOOKING LIVE PRICE CALCULATOR SCRIPT
+     ========================================================= -->
+  <script>
+    const bookingForm = document.getElementById("bookingForm");
+    if (bookingForm) {
+      const checkInEl = document.getElementById("checkIn");
+      const checkOutEl = document.getElementById("checkOut");
+      const breakdownEl = document.getElementById("priceBreakdown");
+      const pricePerNight = Number(bookingForm.dataset.price || 0);
+
+      // Default minimum date = today
+      const today = new Date().toISOString().split("T")[0];
+      checkInEl.min = today;
+      checkOutEl.min = today;
+
+      function updateBookingTotal() {
+        if (!checkInEl.value || !checkOutEl.value) {
+          breakdownEl.classList.add("d-none");
+          return;
+        }
+        const start = new Date(checkInEl.value);
+        const end = new Date(checkOutEl.value);
+        const nights = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+
+        if (nights <= 0) {
+          breakdownEl.classList.add("d-none");
+          return;
+        }
+
+        const subtotal = nights * pricePerNight;
+        const gst = Math.round(subtotal * 0.18);
+        const total = subtotal + gst;
+
+        document.getElementById("nightsLabel").textContent =
+          `₹${pricePerNight.toLocaleString("en-IN")} × ${nights} ${nights === 1 ? "night" : "nights"}`;
+        document.getElementById("subtotalText").textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+        document.getElementById("gstText").textContent = `₹${gst.toLocaleString("en-IN")}`;
+        document.getElementById("grandTotalText").textContent = `₹${total.toLocaleString("en-IN")}`;
+        breakdownEl.classList.remove("d-none");
+      }
+
+      checkInEl.addEventListener("change", updateBookingTotal);
+      checkOutEl.addEventListener("change", updateBookingTotal);
+    }
+  </script>
+
+  <!-- =========================================================
+     7. MAPBOX CONFIG & SCRIPT (data-* attributes se VS Code error-free)
+     ========================================================= -->
+  <% /* Safe fallback coordinates: Patna, Bihar [lng, lat] */ const mapCoords=(listing.geometry &&
+    listing.geometry.coordinates && listing.geometry.coordinates.length===2) ? listing.geometry.coordinates : [85.1376,
+    25.5941]; %>
+    <script id="mapConfig" data-token="<%= process.env.MAP_TOKEN || '' %>" data-title="<%= listing.title %>"
+      data-location="<%= listing.location %>" data-coords="<%= JSON.stringify(mapCoords) %>"></script>
+    <script src="/js/map.js"></script>
+
+    <!-- =========================================================
+     8. STAYNEST 2026 PREMIUM GALLERY MODAL & CINEMA LIGHTBOX
+     ========================================================= -->
+    <% if (photos.length> 1) { %>
+      <div class="modal fade" id="allPhotosModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+          <div class="modal-content staynest-gallery-modal">
+
+            <!-- Glassmorphic Sticky Header -->
+            <div
+              class="sn-gallery-header sticky-top d-flex align-items-center justify-content-between px-3 px-md-5 py-3">
+              <button type="button" class="sn-back-pill" data-bs-dismiss="modal" aria-label="Close">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="d-none d-sm-inline">Back to stay</span>
+              </button>
+
+              <div class="text-center text-truncate px-3">
+                <h6 class="fw-bold mb-0 text-dark text-truncate">
+                  <%= listing.title %>
+                </h6>
+                <div class="d-flex align-items-center justify-content-center gap-2 mt-1">
+                  <span class="text-muted small text-truncate">
+                    <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                    <%= listing.location %>
+                  </span>
+                  <span class="sn-photo-pill">
+                    <%= photos.length %> Photos
+                  </span>
+                </div>
+              </div>
+
+              <button type="button" class="sn-close-circle" data-bs-dismiss="modal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Bento Magazine Gallery Grid -->
+            <div class="modal-body px-3 px-md-5 py-4">
+              <div class="sn-bento-grid mx-auto">
+                <% photos.forEach((img, idx)=> { %>
+                  <% /* Smart pattern: 1st photo badi hero banner, baaki balanced magazine cards */ const
+                    isHero=(idx===0); %>
+                    <div class="sn-bento-card <%= isHero ? 'hero-card' : '' %>" data-index="<%= idx %>"
+                      onclick="openLightbox(this.dataset.index)">
+                      <img src="<%= img.url %>" alt="<%= listing.title %> photo <%= idx + 1 %>" loading="lazy" />
+                      <div class="sn-card-overlay">
+                        <span class="sn-zoom-badge">
+                          <i class="fa-solid fa-expand me-1"></i> View
+                        </span>
+                      </div>
+                      <span class="sn-index-tag">
+                        <%= idx + 1 %> / <%= photos.length %>
+                      </span>
+                    </div>
+                    <% }); %>
+              </div>
+
+              <!-- Bottom Quick Call-to-Action Strip -->
+              <div
+                class="sn-gallery-footer mx-auto mt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                  <span class="fw-bold fs-5 text-dark">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                  <span class="text-muted small"> / night &middot; <%= listing.country %></span>
+                </div>
+                <button type="button" class="btn add-btn-pink rounded-pill px-4 py-2 fw-semibold"
+                  data-bs-dismiss="modal">
+                  Done Viewing
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Cinema Lightbox with Thumbnail Strip -->
+      <div id="photoLightbox" class="sn-lightbox d-none" data-photos='<%= JSON.stringify(photos.map(p => p.url)) %>'>
+        <!-- Top Bar -->
+        <div class="sn-lb-top d-flex align-items-center justify-content-between px-4 py-3">
+          <button type="button" class="sn-lb-close" onclick="closeLightbox()">
+            <i class="fa-solid fa-xmark me-2"></i>Close
+          </button>
+          <div class="sn-lb-counter" id="lightboxCounter">1 / <%= photos.length %>
+          </div>
+          <div style="width: 82px;"></div>
+        </div>
+
+        <!-- Main Stage -->
+        <div class="sn-lb-stage">
+          <button type="button" class="sn-lb-arrow prev" onclick="changeLightbox(-1)" aria-label="Previous photo">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <img id="lightboxImg" src="" alt="Fullscreen preview" class="sn-lb-img" />
+
+          <button type="button" class="sn-lb-arrow next" onclick="changeLightbox(1)" aria-label="Next photo">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Bottom Thumbnail Strip -->
+        <div class="sn-lb-thumbs" id="lightboxThumbs">
+          <% photos.forEach((img, idx)=> { %>
+            <img src="<%= img.url %>" alt="Thumb <%= idx + 1 %>" class="sn-lb-thumb" data-index="<%= idx %>"
+              onclick="openLightbox(this.dataset.index)" />
+            <% }); %>
+        </div>
+      </div>
+
+      <!-- Lightbox Controls & Keyboard Navigation -->
+      <script>
+        const lightboxEl = document.getElementById("photoLightbox");
+        const galleryPhotos = lightboxEl ? JSON.parse(lightboxEl.dataset.photos || "[]") : [];
+        const thumbEls = document.querySelectorAll(".sn-lb-thumb");
+        let currentPhotoIdx = 0;
+
+        function openLightbox(index) {
+          currentPhotoIdx = Number(index);
+          updateLightbox();
+          lightboxEl.classList.remove("d-none");
+        }
+
+        function closeLightbox() {
+          lightboxEl.classList.add("d-none");
+        }
+
+        function changeLightbox(step) {
+          currentPhotoIdx = (currentPhotoIdx + step + galleryPhotos.length) % galleryPhotos.length;
+          updateLightbox();
+        }
+
+        function updateLightbox() {
+          const img = document.getElementById("lightboxImg");
+          const counter = document.getElementById("lightboxCounter");
+          if (img) img.src = galleryPhotos[currentPhotoIdx];
+          if (counter) counter.textContent = `${currentPhotoIdx + 1} / ${galleryPhotos.length}`;
+
+          thumbEls.forEach((thumb, idx) => {
+            thumb.classList.toggle("active", idx === currentPhotoIdx);
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (!lightboxEl || lightboxEl.classList.contains("d-none")) return;
+          if (e.key === "ArrowRight") changeLightbox(1);
+          if (e.key === "ArrowLeft") changeLightbox(-1);
+          if (e.key === "Escape") closeLightbox();
+        });
+      </script>
+      <% } %>
+
+      <!-- Track Recently Viewed Listing in localStorage -->
+<script>
+  (function () {
+    const id = "<%= listing._id %>";
+    try {
+      let recent = JSON.parse(localStorage.getItem("sn_recently_viewed") || "[]");
+      // Duplicate hatao aur latest ko sabse aage rakho
+      recent = recent.filter((item) => item !== id);
+      recent.unshift(id);
+      if (recent.length > 10) recent = recent.slice(0, 10);
+      localStorage.setItem("sn_recently_viewed", JSON.stringify(recent));
+    } catch (e) {
+      console.error("Recently viewed error:", e);
+    }
+  })();
+</script>

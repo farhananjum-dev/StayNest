@@ -1,0 +1,47 @@
+<!-- Airbnb-Style Floating Toast Notification -->
+<div class="airbnb-toast-container">
+  <% if (success && success.length) { %>
+    <div class="airbnb-toast airbnb-toast-success show" role="alert">
+      <div class="toast-icon-circle success-circle">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="toast-message-text"><%= success %></div>
+      <button type="button" class="toast-close-btn" onclick="dismissToast(this)" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  <% } %>
+
+  <% if (error && error.length) { %>
+    <div class="airbnb-toast airbnb-toast-error show" role="alert">
+      <div class="toast-icon-circle error-circle">
+        <i class="fa-solid fa-exclamation"></i>
+      </div>
+      <div class="toast-message-text"><%= error %></div>
+      <button type="button" class="toast-close-btn" onclick="dismissToast(this)" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  // Close button click hone par smooth fade-out
+  function dismissToast(btn) {
+    const toast = btn.closest(".airbnb-toast");
+    if (toast) {
+      toast.classList.remove("show");
+      toast.classList.add("hide");
+      setTimeout(() => toast.remove(), 300);
+    }
+  }
+
+  // 3.5 second baad automatically smoothly disappear ho jayega
+  document.querySelectorAll(".airbnb-toast").forEach((toast) => {
+    setTimeout(() => {
+      toast.classList.remove("show");
+      toast.classList.add("hide");
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  });
+</script>

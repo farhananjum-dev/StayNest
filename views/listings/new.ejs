@@ -1,0 +1,161 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-md-8 col-lg-7">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+      <h3 class="fw-bold mb-1">Create a New Listing</h3>
+      <p class="text-muted small mb-0">
+        Add your property details and upload up to 5 photos (2 MB each) to publish on StayNest.
+      </p>
+    </div>
+
+    <!-- Multipart Form (File upload ke liye enctype="multipart/form-data" zaroori hai) -->
+    <form
+      method="POST"
+      action="/listings"
+      novalidate
+      class="needs-validation p-4 rounded-4 border bg-white shadow-sm"
+      enctype="multipart/form-data"
+    >
+      <!-- 1. Listing Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Title</label>
+        <input
+          name="listing[title]"
+          id="title"
+          placeholder="Add a catchy title (e.g., Taj Hotel in Mumbai.)"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Please enter a title for your listing.</div>
+      </div>
+
+      <!-- 2. Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label fw-semibold">Description</label>
+        <textarea
+          name="listing[description]"
+          id="description"
+          rows="4"
+          placeholder="Describe your place, amenities, and what makes it special..."
+          class="form-control"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please enter a short description.</div>
+      </div>
+
+      <!-- 3. Multiple Image File Upload (Cloudinary + Multer) -->
+      <div class="mb-3">
+        <label for="images" class="form-label fw-semibold">
+          Upload Listing Images <span class="text-muted fw-normal">(Max 5 photos, 2 MB each)</span>
+        </label>
+        <input
+          name="listing[images]"
+          id="images"
+          type="file"
+          accept="image/*"
+          class="form-control"
+          multiple
+          required
+        />
+        <div id="fileSizeError" class="text-danger small fw-semibold mt-1 d-none"></div>
+        <div class="form-text text-muted">
+          Supported formats: JPG, JPEG, PNG, WEBP. Hold <strong>Ctrl</strong> karke ek saath multiple photos select kar sakte ho.
+        </div>
+        <div class="invalid-feedback">Please upload at least one image for your listing.</div>
+      </div>
+
+      <!-- 4. Price & Country (Side by Side on Desktop) -->
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label fw-semibold">Price (&#8377; / night)</label>
+          <input
+            name="listing[price]"
+            id="price"
+            placeholder="1200"
+            type="number"
+            min="0"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Price should be a valid number.</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label fw-semibold">Country</label>
+          <input
+            name="listing[country]"
+            id="country"
+            placeholder="India"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Country name should be valid.</div>
+        </div>
+      </div>
+
+      <!-- 5. Location -->
+      <div class="mb-4">
+        <label for="location" class="form-label fw-semibold">Location</label>
+        <input
+          name="listing[location]"
+          id="location"
+          placeholder="Gaya, Bihar"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Location should be valid.</div>
+      </div>
+
+      <!-- Submit & Cancel Buttons -->
+      <div class="d-flex align-items-center gap-3">
+        <button type="submit" class="btn add-btn-pink px-4 py-2 fw-semibold rounded-3">
+          <i class="fa-solid fa-plus me-1"></i> Add Listing
+        </button>
+        <a href="/listings" class="btn cancel-btn-clean px-4 py-2 fw-medium rounded-3">
+          Cancel
+        </a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<!-- Frontend Validation: Max 5 files & 2 MB each check -->
+<script>
+  const imageInput = document.getElementById("images");
+  const errorBox = document.getElementById("fileSizeError");
+
+  if (imageInput) {
+    imageInput.addEventListener("change", function () {
+      const files = Array.from(this.files);
+      const maxFiles = 5;
+      const maxSize = 2 * 1024 * 1024; // 2 MB
+
+      errorBox.classList.add("d-none");
+      errorBox.textContent = "";
+
+      if (files.length > maxFiles) {
+        errorBox.textContent = `You can only upload up to ${maxFiles} images at once.`;
+        errorBox.classList.remove("d-none");
+        this.value = "";
+        return;
+      }
+
+      for (const file of files) {
+        if (file.size > maxSize) {
+          errorBox.textContent = `"${file.name}" is larger than 2 MB. Please choose a smaller image.`;
+          errorBox.classList.remove("d-none");
+          this.value = "";
+          return;
+        }
+      }
+    });
+  }
+</script>

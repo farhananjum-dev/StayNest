@@ -1,0 +1,2876 @@
+/* ==========================================================================
+   1. GLOBAL TYPOGRAPHY & STICKY FOOTER LAYOUT
+   ========================================================================== */
+* {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    color: #222222;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Main content wrapper expands to push footer to the bottom */
+.container,
+.container-fluid {
+    flex: 1;
+}
+
+
+/* ==========================================================================
+   2. AIRBNB DOUBLE-TIER NAVBAR & DROPDOWN MENU
+   ========================================================================== */
+#mainNavbar.airbnb-header,
+.airbnb-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: #ffffff;
+    transition: box-shadow 0.25s ease;
+}
+
+/* Brand Logo */
+.airbnb-logo {
+    color: #ff385c;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    gap: 0.35rem;
+}
+
+.airbnb-logo i {
+    font-size: 2rem;
+}
+
+.airbnb-logo:hover {
+    color: #ff385c;
+}
+
+/* Center Category Navigation Tabs (Desktop) */
+.tab-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #6a6a6a;
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding: 0.55rem 0.35rem;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.tab-item .tab-icon {
+    font-size: 1.05rem;
+    transition: transform 0.2s ease, color 0.18s ease;
+}
+
+.tab-item:hover {
+    color: #222222;
+}
+
+.tab-item:hover .tab-icon {
+    transform: translateY(-1px);
+    color: #ff385c;
+}
+
+.tab-item.active-tab {
+    color: #222222;
+    font-weight: 600;
+    border-bottom: 2.5px solid #222222;
+}
+
+.tab-item.active-tab .tab-icon {
+    color: #ff385c;
+}
+
+/* Right-Side Host Link & Circular Action Buttons */
+.host-btn {
+    color: #222222;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 0.95rem;
+    border-radius: 22px;
+    transition: background-color 0.15s ease;
+}
+
+.host-btn:hover {
+    background-color: #f7f7f7;
+    color: #222222;
+}
+
+.circle-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease;
+}
+
+.circle-icon-btn:hover {
+    background-color: #e5e5e5;
+    color: #222222;
+}
+
+/* Dropdown Menu Fix (Header jump nahi hoga + hamesha clickable rahega) */
+.airbnb-header .header-right,
+.airbnb-header .dropdown {
+    position: relative;
+    z-index: 1200;
+}
+
+.airbnb-header .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    margin-top: 8px !important;
+    z-index: 1205 !important;
+    min-width: 210px;
+}
+
+.nav-menu-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    color: #222222;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    z-index: 1201;
+    transition: background-color 0.15s ease;
+}
+
+.nav-menu-btn:hover,
+.nav-menu-btn:focus {
+    background-color: #e5e5e5;
+    color: #222222;
+    box-shadow: none;
+}
+
+.nav-menu-btn::after {
+    display: none !important;
+}
+
+/* Logged-in User Initial Avatar */
+.user-initial-avatar {
+    background-color: #eef0ff !important;
+    color: #4f46e5 !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.user-initial-avatar:hover {
+    background-color: #e0e3ff !important;
+    color: #4338ca !important;
+}
+
+/* Airbnb Profile Dropdown Menu */
+.airbnb-profile-menu {
+    min-width: 265px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+    border: 1px solid #ebebeb !important;
+}
+
+.airbnb-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: #222222;
+    transition: background-color 0.15s ease;
+}
+
+.airbnb-menu-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #222222;
+}
+
+.airbnb-menu-item.text-danger i {
+    color: #dc3545;
+}
+
+.airbnb-menu-item:hover {
+    background-color: #f7f7f7;
+    color: #222222;
+}
+
+/* Become a Host Promo Row */
+.airbnb-host-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    white-space: normal;
+}
+
+.airbnb-host-card:hover {
+    background-color: #f7f7f7;
+}
+
+.host-card-sub {
+    font-size: 0.76rem;
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.host-card-icon {
+    font-size: 1.65rem;
+    color: #ff385c;
+    flex-shrink: 0;
+}
+
+.custom-toggler {
+    border: 1px solid #dddddd;
+    border-radius: 50px;
+    padding: 0.4rem 0.7rem;
+    background-color: #f8f8f8;
+}
+
+
+/* ==========================================================================
+   3. PILL SEARCH BAR & INTERACTIVE POPOVERS (WHERE | WHEN | WHO)
+   ========================================================================== */
+.header-tabs,
+.search-row-wrapper,
+.airbnb-search-pill,
+.pill-search-submit {
+    transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.compact-pill-text {
+    display: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #222222;
+    white-space: nowrap;
+}
+
+.compact-home-icon {
+    font-size: 0.9rem;
+    color: #e31c5f;
+    margin-right: 6px;
+}
+
+.airbnb-header.no-transition,
+.airbnb-header.no-transition .header-tabs,
+.airbnb-header.no-transition .search-row-wrapper,
+.airbnb-header.no-transition .airbnb-search-pill,
+.airbnb-header.no-transition .pill-search-submit {
+    transition: none !important;
+}
+
+/* --- New Interactive Search Bar Wrapper --- */
+.sn-search-wrapper {
+    width: 100%;
+    max-width: 780px;
+    z-index: 1050;
+}
+
+.sn-search-pill {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.sn-search-pill.is-active {
+    background: #ebebeb;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sn-search-seg {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    min-width: 0;
+}
+
+.sn-search-seg:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.sn-search-pill.is-active .sn-search-seg.active {
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.sn-seg-divider {
+    width: 1px;
+    height: 30px;
+    background: #dddddd;
+    flex-shrink: 0;
+}
+
+.sn-search-pill.is-active .sn-seg-divider {
+    opacity: 0;
+}
+
+.sn-seg-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.2;
+}
+
+.sn-seg-input,
+.sn-seg-value {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.88rem;
+    color: #717171;
+    padding: 0;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sn-seg-input:not(:placeholder-shown),
+.sn-seg-value.has-value {
+    color: #222222;
+    font-weight: 600;
+}
+
+.sn-seg-who {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0.55rem;
+    gap: 0.5rem;
+}
+
+.sn-who-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sn-search-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 46px;
+    min-width: 46px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(to right, #e61e4d, #ff385c);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.sn-search-submit:hover {
+    filter: brightness(0.95);
+    transform: scale(1.02);
+}
+
+.sn-submit-label {
+    display: none;
+}
+
+.sn-search-pill.is-active .sn-submit-label {
+    display: inline;
+}
+
+/* --- Compact Scrolled Navbar Pill (Inner Pages & On-Scroll) --- */
+.airbnb-header.scrolled .sn-search-wrapper {
+    max-width: 390px;
+    transition: max-width 0.25s ease;
+}
+
+.airbnb-header.scrolled .sn-search-pill {
+    height: 48px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.airbnb-header.scrolled .sn-search-seg {
+    padding: 0 0.85rem;
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+}
+
+.airbnb-header.scrolled .sn-seg-label {
+    display: none;
+}
+
+.airbnb-header.scrolled .sn-seg-input,
+.airbnb-header.scrolled .sn-seg-value {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #222222;
+}
+
+.airbnb-header.scrolled .sn-seg-divider {
+    height: 22px;
+}
+
+.airbnb-header.scrolled .sn-seg-who {
+    padding-right: 0.45rem;
+    gap: 0.4rem;
+}
+
+.airbnb-header.scrolled .sn-search-submit {
+    height: 34px;
+    min-width: 34px;
+    width: 34px;
+    padding: 0;
+    font-size: 0.8rem;
+}
+
+.airbnb-header.scrolled .sn-submit-label {
+    display: none !important;
+}
+
+/* Click karne par (popover open hone par) wapas full size expand ho */
+.airbnb-header.scrolled .sn-search-wrapper:has(.sn-search-pill.is-active) {
+    max-width: 780px;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active {
+    height: auto;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active .sn-search-seg {
+    padding: 0.7rem 1.4rem;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active .sn-seg-who {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 0.55rem;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active .sn-seg-label {
+    display: block;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active .sn-search-submit {
+    height: 46px;
+    width: auto;
+    min-width: 46px;
+    padding: 0 1rem;
+}
+
+.airbnb-header.scrolled .sn-search-pill.is-active .sn-submit-label {
+    display: inline !important;
+}
+
+/* --- Search Popovers --- */
+.sn-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 1.4rem 1.6rem;
+    z-index: 1060;
+}
+
+/* WHERE Popover */
+.sn-popover-where {
+    left: 0;
+    width: 390px;
+    max-width: 92vw;
+}
+
+.sn-popover-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 0.75rem;
+}
+
+.sn-dest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.sn-dest-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 0.55rem 0.65rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.sn-dest-item:hover {
+    background: #f5f5f5;
+}
+
+.sn-dest-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.bg-blue-soft {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.bg-green-soft {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.bg-amber-soft {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.bg-teal-soft {
+    background: #f0fdfa;
+    color: #0d9488;
+}
+
+.bg-rose-soft {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.bg-indigo-soft {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.sn-dest-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #222222;
+}
+
+.sn-dest-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: #717171;
+}
+
+/* WHEN Popover */
+.sn-popover-when {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 760px;
+    max-width: 94vw;
+}
+
+.sn-when-tabs {
+    display: inline-flex;
+    background: #ebebeb;
+    padding: 4px;
+    border-radius: 999px;
+    margin: 0 auto 1.25rem;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sn-when-tab {
+    border: none;
+    background: transparent;
+    padding: 0.45rem 1.35rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+}
+
+.sn-when-tab.active {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.sn-cal-container {
+    position: relative;
+}
+
+.sn-cal-nav {
+    position: absolute;
+    top: 2px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.sn-cal-nav:hover {
+    background: #f2f2f2;
+}
+
+.sn-cal-nav.prev {
+    left: 0;
+}
+
+.sn-cal-nav.next {
+    right: 0;
+}
+
+.sn-cal-months {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.sn-cal-month-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+    color: #222222;
+}
+
+.sn-cal-weekdays,
+.sn-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.sn-cal-weekdays span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #717171;
+    padding-bottom: 0.4rem;
+}
+
+.sn-cal-day {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #222222;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.12s ease;
+}
+
+.sn-cal-day:hover:not(.disabled):not(.empty) {
+    border-color: #222222;
+}
+
+.sn-cal-day.disabled {
+    color: #cccccc;
+    cursor: not-allowed;
+    font-weight: 400;
+}
+
+.sn-cal-day.empty {
+    cursor: default;
+}
+
+.sn-cal-day.in-range {
+    background: #f2f2f2;
+    border-radius: 0;
+}
+
+.sn-cal-day.selected {
+    background: #222222;
+    color: #ffffff;
+    border-radius: 50%;
+}
+
+.sn-flex-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ebebeb;
+}
+
+.sn-flex-pill {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    color: #222222;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.sn-flex-pill.active {
+    border: 2px solid #222222;
+    background: #f7f7f7;
+    font-weight: 600;
+}
+
+.sn-month-cards {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.65rem;
+}
+
+.sn-month-card {
+    border: 1px solid #dddddd;
+    border-radius: 16px;
+    padding: 1rem 0.5rem;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.sn-month-card:hover {
+    border-color: #222222;
+}
+
+.sn-month-card.active {
+    border: 2px solid #222222;
+    background: #f7f7f7;
+}
+
+/* WHO Popover */
+.sn-popover-who {
+    right: 0;
+    width: 380px;
+    max-width: 92vw;
+}
+
+.sn-guest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.sn-guest-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222222;
+}
+
+.sn-guest-sub {
+    font-size: 0.82rem;
+    color: #717171;
+}
+
+.sn-counter {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sn-cnt-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #b0b0b0;
+    background: #ffffff;
+    color: #222222;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sn-cnt-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.sn-cnt-val {
+    min-width: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+    .sn-cal-months {
+        grid-template-columns: 1fr;
+    }
+
+    .sn-month-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sn-popover-when,
+    .sn-popover-where,
+    .sn-popover-who {
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   4. FIXED MOBILE BOTTOM NAVIGATION BAR (BASE)
+   ========================================================================== */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 64px;
+    background-color: #ffffff;
+    border-top: 1px solid #ebebeb;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1050;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.mobile-nav-item,
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #717171;
+    font-size: 0.72rem;
+    font-weight: 500;
+    gap: 4px;
+    flex: 1;
+    height: 100%;
+    transition: color 0.15s ease;
+}
+
+.mobile-nav-item i,
+.bottom-nav-item i {
+    font-size: 1.25rem;
+}
+
+.mobile-nav-item.active,
+.mobile-nav-item:hover,
+.bottom-nav-item.active,
+.bottom-nav-item:hover {
+    color: #ff385c;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   5. INDEX PAGE — LISTING CARDS, TAX TOGGLE & EMPTY STATE
+   ========================================================================== */
+.section-heading {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: -0.3px;
+}
+
+.section-subheading {
+    font-size: 0.88rem;
+    color: #717171;
+    margin-top: 2px;
+}
+
+.listing-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.airbnb-card {
+    background: transparent;
+    transition: transform 0.2s ease;
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.95;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.airbnb-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.airbnb-card:hover .airbnb-card-img {
+    transform: scale(1.04);
+}
+
+.guest-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #222222;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.28rem 0.68rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    letter-spacing: -0.1px;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    font-size: 1.3rem;
+    color: rgba(0, 0, 0, 0.5);
+    -webkit-text-stroke: 1.8px #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+    z-index: 2;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.12);
+}
+
+.wishlist-btn.liked {
+    color: #ff385c;
+    -webkit-text-stroke: 1.5px #ffffff;
+}
+
+.listing-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.35;
+}
+
+.listing-location {
+    font-size: 0.85rem;
+    color: #717171;
+    line-height: 1.35;
+}
+
+.listing-price {
+    font-size: 0.86rem;
+    color: #717171;
+    margin-top: 3px;
+}
+
+.price-amount {
+    font-weight: 600;
+    color: #222222;
+    text-decoration: none;
+}
+
+/* Merged Real Rating & New Listing Pill */
+.listing-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.84rem;
+    color: #222222;
+}
+
+.listing-rating i {
+    font-size: 0.72rem;
+    color: #222222;
+}
+
+.new-rating-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ff385c;
+    background-color: #fff0f3;
+    border: 1px solid rgba(255, 56, 92, 0.2);
+    padding: 1px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.1px;
+}
+
+/* Modern StayNest Tax Toggle Pill (iOS / Airbnb 2026 Vibe) */
+.tax-toggle-box {
+    display: inline-flex;
+    align-items: center;
+    background-color: #f7f7f7;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 0.45rem 0.65rem 0.45rem 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.tax-toggle-box:hover {
+    background-color: #ffffff;
+    border-color: #222222;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.tax-toggle-box:has(.tax-switch-input:checked) {
+    background-color: #fff5f7;
+    border-color: rgba(255, 56, 92, 0.45);
+    box-shadow: 0 4px 14px rgba(255, 56, 92, 0.14);
+}
+
+.tax-toggle-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    letter-spacing: -0.1px;
+    margin-right: 0.65rem;
+}
+
+.tax-switch-input {
+    width: 2.65rem !important;
+    height: 1.45rem !important;
+    border-radius: 999px !important;
+    background-color: #cbd5e1 !important;
+    border: none !important;
+    cursor: pointer;
+    transition: background-color 0.22s ease, box-shadow 0.22s ease !important;
+    flex-shrink: 0;
+}
+
+.tax-switch-input:checked {
+    background-color: #ff385c !important;
+    box-shadow: 0 2px 8px rgba(255, 56, 92, 0.35) !important;
+}
+
+.tax-switch-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.18) !important;
+}
+
+.tax-info {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ff385c;
+    background-color: #fff0f3;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 3px;
+}
+
+/* Empty Search / Filter State */
+.empty-state-box {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    border-color: #ebebeb !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #fff0f3;
+    color: #ff385c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+}
+
+
+/* ==========================================================================
+   6. UNIFIED AIRBNB HORIZONTAL FEED ROWS (MOBILE + LAPTOP)
+   ========================================================================== */
+.sn-row-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: -0.015em;
+}
+
+.sn-row-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    color: #222222;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sn-row-arrow:hover {
+    background-color: #e5e5e5;
+    transform: translateX(2px);
+    color: #000000;
+}
+
+.sn-swipe-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+}
+
+.sn-swipe-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Laptop / Desktop: 5 cards visible per row */
+.sn-swipe-card {
+    flex: 0 0 calc(20% - 14.4px);
+    min-width: 210px;
+    scroll-snap-align: start;
+    color: inherit;
+}
+
+.sn-card-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.94;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f2f2f2;
+}
+
+.sn-card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.sn-swipe-card:hover .sn-card-img-wrap img {
+    transform: scale(1.03);
+}
+
+.sn-guest-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #222222;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.sn-heart-btn {
+    top: 10px;
+    right: 10px;
+    font-size: 1.15rem;
+}
+
+.sn-card-info {
+    padding-top: 8px;
+}
+
+.sn-card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.3;
+}
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+    .sn-swipe-card {
+        flex: 0 0 calc(25% - 13.5px);
+        min-width: 195px;
+    }
+}
+
+/* Mobile: 2 cards visible + 3rd card peek */
+@media (max-width: 767.98px) {
+    .sn-row-title {
+        font-size: 1.05rem;
+    }
+
+    .sn-row-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 0.78rem;
+    }
+
+    .sn-swipe-track {
+        gap: 12px;
+    }
+
+    .sn-swipe-card {
+        flex: 0 0 43.5%;
+        min-width: 152px;
+    }
+
+    .sn-guest-pill {
+        top: 8px;
+        left: 8px;
+        font-size: 0.65rem;
+        padding: 3px 8px;
+    }
+
+    .sn-heart-btn {
+        top: 8px;
+        right: 8px;
+        font-size: 1.05rem;
+    }
+
+    .sn-card-title {
+        font-size: 0.84rem;
+    }
+}
+
+
+/* ==========================================================================
+   7. SHOW PAGE — SINGLE LISTING DETAILS
+   ========================================================================== */
+.show-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: -0.4px;
+}
+
+.show-subtitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.show-card {
+    background: transparent;
+}
+
+.show-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.show-description {
+    font-size: 1.05rem;
+    color: #333333;
+    line-height: 1.65;
+}
+
+.show-price {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.airbnb-edit-btn {
+    background-color: #ff385c !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1.5rem !important;
+    border-radius: 10px !important;
+    border: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.airbnb-edit-btn:hover {
+    background-color: #e00b41 !important;
+    transform: translateY(-1px);
+}
+
+.airbnb-delete-btn {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1.5rem !important;
+    border-radius: 10px !important;
+    border: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.airbnb-delete-btn:hover {
+    background-color: #000000 !important;
+    transform: translateY(-1px);
+}
+
+.host-avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #222222 0%, #444444 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.host-name-heading {
+    font-size: 1.08rem;
+    letter-spacing: -0.2px;
+}
+
+/* Dynamic Rating & Guest Favourite Pill */
+.show-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    font-size: 0.88rem;
+    color: #222222;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.show-rating-pill:hover {
+    border-color: #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.show-rating-pill.is-fav {
+    background-color: #fff5f7;
+    border-color: rgba(255, 56, 92, 0.35);
+}
+
+.show-rating-pill.is-fav:hover {
+    border-color: #ff385c;
+    box-shadow: 0 4px 14px rgba(255, 56, 92, 0.14);
+}
+
+.show-rating-pill .pill-star {
+    color: #f59e0b;
+    font-size: 0.85rem;
+}
+
+.show-rating-pill .pill-dot {
+    color: #9ca3af;
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   8. FORMS — CREATE (NEW) & EDIT LISTING + BRAND BUTTONS
+   ========================================================================== */
+.form-card-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 18px;
+    padding: 2rem 2.25rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.form-heading {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: -0.4px;
+}
+
+.airbnb-input {
+    border-radius: 10px !important;
+    border: 1px solid #cccccc !important;
+    padding: 0.7rem 0.95rem !important;
+    font-size: 0.95rem !important;
+    color: #222222 !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.airbnb-input:focus {
+    border-color: #222222 !important;
+    box-shadow: 0 0 0 2px rgba(34, 34, 34, 0.1) !important;
+}
+
+.airbnb-submit-btn {
+    background-color: #ff385c !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    padding: 0.7rem 1.8rem !important;
+    border-radius: 10px !important;
+    border: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.airbnb-submit-btn:hover {
+    background-color: #e00b41 !important;
+    transform: translateY(-1px);
+}
+
+.add-btn-pink {
+    background-color: #fe424d !important;
+    color: #ffffff !important;
+    border: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.add-btn-pink:hover {
+    background-color: #e03540 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(254, 66, 77, 0.3);
+}
+
+.add-btn-pink:active {
+    transform: translateY(0);
+}
+
+.cancel-btn-clean {
+    background-color: transparent !important;
+    color: #484848 !important;
+    border: 1px solid #d1d5db !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cancel-btn-clean:hover {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+    border-color: #9ca3af !important;
+}
+
+/* Edit Page — Top-Right Floating Cross (×) Button */
+.img-remove-x-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: #222222;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    padding: 0;
+}
+
+.img-remove-x-btn:hover {
+    background-color: #fe424d;
+    transform: scale(1.1);
+}
+
+
+/* ==========================================================================
+   9. AIRBNB-STYLE 3-COLUMN FOOTER (FULLY RESPONSIVE)
+   ========================================================================== */
+footer.airbnb-footer {
+    width: 100%;
+    background-color: #f7f7f7;
+    border-top: 1px solid #dddddd;
+    color: #222222;
+    font-size: 0.88rem;
+    margin-top: 3.5rem;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 24px;
+}
+
+/* 3-Column Grid */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.footer-col-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 14px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #222222;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #000000;
+}
+
+/* Divider */
+.footer-divider {
+    border: none;
+    border-top: 1px solid #dddddd;
+    margin: 32px 0 20px;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.footer-left span,
+.footer-left a {
+    color: #222222;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-left a:hover {
+    text-decoration: underline;
+}
+
+.footer-dot {
+    color: #717171;
+    user-select: none;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    white-space: nowrap;
+}
+
+.footer-locale {
+    color: #222222;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.footer-locale:hover {
+    background-color: #ebebeb;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-socials a {
+    color: #222222;
+    font-size: 1.05rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-socials a:hover {
+    background-color: #ebebeb;
+    color: #ff385c;
+}
+
+/* Professional Developer Signature (FRN) */
+.footer-credit {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.footer-credit-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #555555;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.footer-dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background-color: #222222;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.footer-dev-badge i {
+    font-size: 0.65rem;
+    opacity: 0.85;
+    transition: transform 0.2s ease;
+}
+
+.footer-dev-badge:hover {
+    background-color: #ff385c;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 56, 92, 0.28);
+}
+
+.footer-dev-badge:hover i {
+    transform: translate(1px, -1px);
+}
+
+.footer-credit-sep {
+    color: #b0b0b0;
+}
+
+.footer-credit-role {
+    color: #717171;
+    font-size: 0.8rem;
+}
+
+/* Tablet (2 Columns) */
+@media (max-width: 991.98px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+}
+
+/* Mobile (1 Column Stacked + Clean Bottom Nav Space) */
+@media (max-width: 767.98px) {
+    .footer-container {
+        padding: 32px 16px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-col {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .footer-col:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .footer-divider {
+        margin: 20px 0 18px;
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .footer-left,
+    .footer-right {
+        justify-content: flex-start;
+    }
+
+    .footer-credit {
+        text-align: left;
+    }
+
+    .footer-credit-text {
+        justify-content: flex-start;
+    }
+}
+
+/* ==========================================================================
+   10. AIRBNB-STYLE REVIEWS SECTION
+   ========================================================================== */
+.airbnb-review-form-box {
+    background-color: #ffffff;
+    border-color: #ebebeb !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.star-rating-picker {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+
+.star-rating-picker input {
+    display: none;
+}
+
+.star-rating-picker label {
+    font-size: 1.75rem;
+    color: #dddddd;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-rating-picker label:hover,
+.star-rating-picker label:hover~label,
+.star-rating-picker input:checked~label {
+    color: #222222;
+}
+
+.star-rating-picker label:hover {
+    transform: scale(1.12);
+}
+
+.airbnb-review-textarea {
+    border: 1px solid #d4d4d4;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.airbnb-review-textarea:focus {
+    border-color: #222222;
+    box-shadow: 0 0 0 1px #222222;
+}
+
+.airbnb-review-card {
+    padding: 0.5rem 0.25rem;
+}
+
+.reviewer-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #222222;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.review-star {
+    font-size: 0.82rem;
+}
+
+.review-star.filled {
+    color: #222222;
+}
+
+.review-star.empty {
+    color: #e0e0e0;
+}
+
+.review-comment-text {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #222222;
+}
+
+
+/* ==========================================================================
+   11. FLOATING TOAST / FLASH NOTIFICATION
+   ========================================================================== */
+.airbnb-toast-container {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    width: 90%;
+    max-width: 420px;
+}
+
+.airbnb-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #ebebeb;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    animation: airbnbToastSlideIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.airbnb-toast.hide {
+    animation: airbnbToastSlideOut 0.3s ease forwards;
+}
+
+.toast-icon-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.success-circle {
+    background-color: #e6f7ee;
+    color: #008a05;
+}
+
+.error-circle {
+    background-color: #fff0f3;
+    color: #c13515;
+}
+
+.toast-message-text {
+    flex: 1;
+    line-height: 1.35;
+}
+
+.toast-close-btn {
+    background: transparent;
+    border: none;
+    color: #717171;
+    font-size: 0.95rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toast-close-btn:hover {
+    background-color: #f2f2f2;
+    color: #222222;
+}
+
+@keyframes airbnbToastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes airbnbToastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.96);
+    }
+}
+
+
+/* ==========================================================================
+   12. AUTHENTICATION PAGES (SIGNUP & LOGIN)
+   ========================================================================== */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 78vh;
+    padding: 2rem 1rem;
+    background-color: #f7f7f7;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.auth-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.auth-back-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222222;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.auth-back-btn:hover {
+    background-color: #f2f2f2;
+    color: #222222;
+}
+
+.auth-header-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.auth-header-spacer {
+    width: 32px;
+}
+
+.auth-card-body {
+    padding: 1.75rem 1.75rem 2rem;
+}
+
+.auth-welcome {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.35px;
+}
+
+.auth-subtitle {
+    font-size: 0.9rem;
+    color: #717171;
+    margin-bottom: 1.5rem;
+    line-height: 1.45;
+}
+
+.auth-field-wrap {
+    margin-bottom: 1rem;
+}
+
+.auth-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 0.35rem;
+}
+
+.auth-input-shell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #d4d4d4;
+    border-radius: 12px;
+    padding: 0.72rem 0.9rem;
+    background-color: #ffffff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-input-shell:focus-within {
+    border-color: #222222;
+    box-shadow: 0 0 0 3px rgba(34, 34, 34, 0.08);
+}
+
+.auth-input-icon {
+    color: #717171;
+    font-size: 0.95rem;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.auth-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+    color: #222222;
+    padding: 0;
+}
+
+.auth-input::placeholder {
+    color: #a0a0a0;
+}
+
+.auth-eye-btn {
+    background: transparent;
+    border: none;
+    color: #717171;
+    cursor: pointer;
+    padding: 2px 4px;
+    font-size: 0.95rem;
+    transition: color 0.15s ease;
+}
+
+.auth-eye-btn:hover {
+    color: #222222;
+}
+
+.auth-terms {
+    font-size: 0.78rem;
+    color: #717171;
+    margin: 0.75rem 0 1.25rem;
+    line-height: 1.45;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 0.85rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(90deg, #e61e4d 0%, #e31c5f 50%, #d70466 100%);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(227, 28, 95, 0.25);
+    transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.auth-submit-btn:hover {
+    opacity: 0.95;
+    box-shadow: 0 6px 16px rgba(227, 28, 95, 0.32);
+}
+
+.auth-submit-btn:active {
+    transform: scale(0.99);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.25rem 0;
+    color: #717171;
+    font-size: 0.8rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.auth-divider span {
+    padding: 0 0.75rem;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #484848;
+}
+
+.auth-link {
+    color: #222222;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+.auth-link:hover {
+    color: #e61e4d;
+}
+
+.auth-error-msg {
+    display: none;
+    color: #c13515;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 0.35rem;
+}
+
+.auth-field-wrap.has-error .auth-input-shell {
+    border-color: #c13515;
+    background-color: #fff8f6;
+}
+
+.auth-field-wrap.has-error .auth-input-shell:focus-within {
+    box-shadow: 0 0 0 3px rgba(193, 53, 21, 0.12);
+}
+
+.auth-field-wrap.has-error .auth-error-msg {
+    display: block;
+}
+
+
+/* ==========================================================================
+   13. MODERN LOGIN PROMPT CARD (LOGGED-OUT REVIEW STATE)
+   ========================================================================== */
+.login-prompt-card {
+    background: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.login-prompt-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.login-prompt-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(254, 66, 77, 0.1);
+    color: #fe424d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.staynest-login-cta {
+    background: linear-gradient(135deg, #fe424d 0%, #e61e4d 100%);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 22px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.staynest-login-cta:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+}
+
+.staynest-signup-cta {
+    background: #ffffff;
+    color: #222222 !important;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.staynest-signup-cta:hover {
+    background: #f7f7f7;
+    border-color: #222222;
+}
+
+
+/* ==========================================================================
+   14. AIRBNB 5-PHOTO COLLAGE, BENTO GALLERY & CINEMA LIGHTBOX
+   ========================================================================== */
+.airbnb-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 210px);
+    gap: 8px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.grid-img-item {
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-img-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.2s ease, transform 0.3s ease;
+}
+
+.grid-img-item:hover img {
+    filter: brightness(0.88);
+    transform: scale(1.02);
+}
+
+.grid-img-item.main-photo {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.show-all-photos-btn {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    border: 1px solid #222222 !important;
+    border-radius: 10px !important;
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.show-all-photos-btn:hover {
+    background-color: #f7f7f7 !important;
+    transform: scale(1.02);
+}
+
+.staynest-gallery-modal {
+    background: linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%);
+}
+
+.sn-gallery-header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    z-index: 1050;
+}
+
+.sn-back-pill {
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.sn-back-pill:hover {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+    transform: translateX(-2px);
+}
+
+.sn-photo-pill {
+    background: rgba(254, 66, 77, 0.12);
+    color: #fe424d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.sn-close-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.sn-close-circle:hover {
+    background: #fe424d;
+    color: #ffffff;
+    border-color: #fe424d;
+    transform: rotate(90deg);
+}
+
+.sn-bento-grid {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.sn-bento-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #e5e7eb;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sn-bento-card.hero-card {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+}
+
+.sn-bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+.sn-bento-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.sn-bento-card:hover img {
+    transform: scale(1.04);
+}
+
+.sn-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.42), transparent 55%);
+    opacity: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 16px;
+    transition: opacity 0.25s ease;
+}
+
+.sn-bento-card:hover .sn-card-overlay {
+    opacity: 1;
+}
+
+.sn-zoom-badge {
+    background: rgba(255, 255, 255, 0.92);
+    color: #111827;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.sn-index-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.sn-gallery-footer {
+    max-width: 1080px;
+    background: #ffffff;
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 768px) {
+    .sn-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sn-bento-card.hero-card {
+        grid-column: span 1;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Dark Cinema Lightbox */
+.sn-lightbox {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #18181b 0%, #09090b 100%);
+    z-index: 2050;
+    display: flex;
+    flex-direction: column;
+}
+
+.sn-lb-close {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sn-lb-close:hover {
+    background: #fe424d;
+    border-color: #fe424d;
+}
+
+.sn-lb-counter {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.sn-lb-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 12px 72px;
+    min-height: 0;
+}
+
+.sn-lb-img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sn-lb-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sn-lb-arrow:hover {
+    background: #fe424d;
+    border-color: #fe424d;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.sn-lb-arrow.prev {
+    left: 20px;
+}
+
+.sn-lb-arrow.next {
+    right: 20px;
+}
+
+.sn-lb-thumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px 22px;
+    overflow-x: auto;
+}
+
+.sn-lb-thumb {
+    width: 68px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    opacity: 0.45;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.sn-lb-thumb:hover,
+.sn-lb-thumb.active {
+    opacity: 1;
+    border-color: #fe424d;
+    transform: scale(1.06);
+}
+
+
+/* ==========================================================================
+   15. AIRBNB-STYLE MAPBOX UI
+   ========================================================================== */
+.map-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.staynest-map {
+    width: 100%;
+    height: 430px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.map-search-pill {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 5;
+    width: 280px;
+    max-width: calc(100% - 80px);
+    height: 46px;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-search-pill:hover,
+.map-search-pill:focus-within {
+    border-color: #222222;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.map-search-pill input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.92rem;
+    color: #222222;
+}
+
+.map-search-pill input::placeholder {
+    color: #6b7280;
+}
+
+.staynest-red-circle-pin {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ff385c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    box-shadow:
+        0 0 0 38px rgba(255, 56, 92, 0.16),
+        0 4px 14px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+}
+
+.mapboxgl-ctrl-group {
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* ==========================================================================
+   16. ACCOUNT / PROFILE PAGE STYLES
+   ========================================================================== */
+.profile-avatar-xl {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #222222, #444444);
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.profile-avatar-img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    border: 3px solid #ffffff;
+}
+
+.profile-avatar-preview,
+.profile-avatar-preview-fallback {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+}
+
+.profile-avatar-preview-fallback {
+    background: linear-gradient(135deg, #222222, #444444);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-verified-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #222222;
+    background-color: #f7f7f7;
+    border: 1px solid #e5e7eb;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+}
+
+.profile-stat-box {
+    background-color: #f8f9fa;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.profile-stat-box:hover {
+    background-color: #f1f3f5;
+    transform: translateY(-1px);
+}
+
+.profile-action-tile {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.profile-action-tile:hover {
+    border-color: #222222 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.profile-tile-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.danger-zone-card {
+    border-color: rgba(220, 53, 69, 0.28) !important;
+    background-color: #fff8f8 !important;
+}
+
+
+/* ==========================================================================
+   17. MESSAGES / INBOX CHAT UI
+   ========================================================================== */
+.sn-chat-container {
+    min-height: 540px;
+}
+
+.sn-chat-sidebar {
+    max-height: 560px;
+    overflow-y: auto;
+    background-color: #fafafa;
+}
+
+.sn-conv-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.15s ease;
+}
+
+.sn-conv-item:hover {
+    background-color: #f2f2f2;
+}
+
+.sn-conv-item.active {
+    background-color: #fff0f3;
+    border-left: 3px solid #ff385c;
+}
+
+.sn-conv-avatar,
+.sn-conv-avatar-fallback {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sn-conv-avatar-fallback {
+    background: #222222;
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sn-chat-main {
+    height: 560px;
+}
+
+.sn-chat-messages {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: #ffffff;
+}
+
+.sn-msg-row {
+    display: flex;
+}
+
+.sn-msg-row.mine {
+    justify-content: flex-end;
+}
+
+.sn-msg-row.theirs {
+    justify-content: flex-start;
+}
+
+.sn-msg-bubble {
+    max-width: 72%;
+    padding: 0.65rem 0.95rem;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.sn-msg-row.mine .sn-msg-bubble {
+    background: linear-gradient(to right, #e61e4d, #ff385c);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.sn-msg-row.theirs .sn-msg-bubble {
+    background-color: #f1f3f5;
+    color: #222222;
+    border-bottom-left-radius: 4px;
+}
+
+.sn-msg-listing-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 3px;
+}
+
+.sn-msg-time {
+    font-size: 0.68rem;
+    opacity: 0.75;
+    margin-top: 3px;
+    text-align: right;
+}

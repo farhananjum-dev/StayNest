@@ -1,0 +1,480 @@
+<header id="mainNavbar" class="airbnb-header sticky-top border-bottom bg-white">
+  <script>
+    (function () {
+      const p = window.location.pathname;
+      if (p !== "/" && p !== "/listings" && p !== "/listings/") {
+        const nav = document.getElementById("mainNavbar");
+        nav.classList.add("scrolled", "no-transition");
+      }
+    })();
+  </script>
+  <nav class="navbar navbar-expand-lg py-0">
+    <div class="container-fluid px-3 px-md-4 px-lg-5">
+
+      <!-- ============================================================
+           MOBILE & TABLET AIRBNB TOP BAR (< 992px)
+           ============================================================ -->
+      <div class="mobile-airbnb-topbar d-lg-none w-100 pt-3 pb-2">
+        <!-- Floating Search Pill: "Start your search" -->
+        <form action="/listings" method="GET" class="mobile-search-pill-trigger">
+          <i class="fa-solid fa-magnifying-glass me-2"></i>
+          <input type="text" name="q" class="mobile-search-input" placeholder="Start your search"
+            aria-label="Start your search">
+        </form>
+
+        <!-- Scrollable Category Pill Buttons -->
+        <div class="mobile-category-pills mt-2">
+          <a href="/listings"
+            class="cat-pill <%= (typeof currentCategory === 'undefined' || !currentCategory) ? 'active-cat-pill' : '' %>">
+            <i class="fa-solid fa-compass text-danger"></i>
+            <span>Explore</span>
+          </a>
+          <a href="/listings?category=homes"
+            class="cat-pill <%= (typeof currentCategory !== 'undefined' && currentCategory === 'homes') ? 'active-cat-pill' : '' %>">
+            <i class="fa-solid fa-house text-dark"></i>
+            <span>Homes</span>
+          </a>
+          <a href="/listings?category=hotels"
+            class="cat-pill <%= (typeof currentCategory !== 'undefined' && currentCategory === 'hotels') ? 'active-cat-pill' : '' %>">
+            <i class="fa-solid fa-hotel text-dark"></i>
+            <span>Hotels</span>
+          </a>
+          <a href="/listings/new"
+            class="cat-pill <%= (typeof currentPath !== 'undefined' && currentPath === '/listings/new') ? 'active-cat-pill' : '' %>">
+            <i class="fa-solid fa-circle-plus text-dark"></i>
+            <span>Add Listing</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           DESKTOP AIRBNB NAVBAR (≥ 992px — Shrink Effect + Profile Menu)
+           ============================================================ -->
+      <div class="collapse navbar-collapse d-none d-lg-flex flex-lg-column w-100 position-relative" id="airbnbMainNav">
+
+        <!-- ROW 1: Exact 3-Column Alignment -->
+        <div class="airbnb-top-grid w-100 pt-3 pb-2">
+
+          <!-- Col 1 (Left): Desktop Logo -->
+          <div class="d-flex align-items-center justify-content-start">
+            <a class="airbnb-logo d-flex align-items-center text-decoration-none" href="/listings">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path d="M5 17.5L18 6.5L31 17.5" stroke="#FF385C" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path
+                  d="M9.5 15.5V26.5C9.5 28.1569 10.8431 29.5 12.5 29.5H23.5C25.1569 29.5 26.5 28.1569 26.5 26.5V15.5"
+                  stroke="#FF385C" stroke-width="3" stroke-linecap="round" />
+                <path d="M13 21.5C14.5 24.5 21.5 24.5 23 21.5" stroke="#FF385C" stroke-width="2.6"
+                  stroke-linecap="round" />
+              </svg>
+              <span>staynest</span>
+            </a>
+          </div>
+
+          <!-- Col 2 (Exact Center): Category Tabs -->
+          <div class="header-tabs d-flex align-items-center justify-content-center gap-4">
+            <a href="/listings"
+              class="tab-item <%= (typeof currentCategory === 'undefined' || !currentCategory) ? 'active-tab' : '' %>">
+              <i class="fa-solid fa-compass tab-icon"></i>
+              <span>Explore</span>
+            </a>
+            <a href="/listings?category=homes"
+              class="tab-item <%= (typeof currentCategory !== 'undefined' && currentCategory === 'homes') ? 'active-tab' : '' %>">
+              <i class="fa-solid fa-house tab-icon"></i>
+              <span>Homes</span>
+            </a>
+            <a href="/listings?category=hotels"
+              class="tab-item <%= (typeof currentCategory !== 'undefined' && currentCategory === 'hotels') ? 'active-tab' : '' %>">
+              <i class="fa-solid fa-hotel tab-icon"></i>
+              <span>Hotels</span>
+            </a>
+            <a href="/listings/new"
+              class="tab-item <%= (typeof currentPath !== 'undefined' && currentPath === '/listings/new') ? 'active-tab' : '' %>">
+              <i class="fa-solid fa-circle-plus tab-icon"></i>
+              <span>Add Listing</span>
+            </a>
+          </div>
+
+          <!-- Col 3 (Exact Right): Become a host + Avatar + Dropdown -->
+          <div class="header-right d-flex align-items-center justify-content-end gap-2">
+            <a href="/listings/new" class="host-btn text-decoration-none text-nowrap">Become a host</a>
+
+            <div class="d-flex align-items-center gap-2">
+              <!-- Avatar Circle: Guest = User icon | Logged In = Direct link to /profile -->
+              <% if (!currUser) { %>
+                <a href="/login" class="circle-icon-btn" title="Log in / Sign up">
+                  <i class="fa-regular fa-user"></i>
+                </a>
+              <% } else { %>
+                <a href="/profile" class="circle-icon-btn user-initial-avatar text-decoration-none overflow-hidden"
+                  title="Go to Profile (@<%= currUser.username %>)">
+                  <% if (currUser.avatar && currUser.avatar.url) { %>
+                    <img src="<%= currUser.avatar.url %>" alt="<%= currUser.username %>"
+                      class="w-100 h-100 object-fit-cover" />
+                  <% } else { %>
+                    <%= currUser.username.charAt(0).toUpperCase() %>
+                  <% } %>
+                </a>
+              <% } %>
+
+                    <!-- Hamburger Dropdown Menu -->
+                    <div class="dropdown">
+                      <button class="circle-icon-btn nav-menu-btn border-0" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false" aria-label="Account menu">
+                        <i class="fa-solid fa-bars"></i>
+                      </button>
+
+                      <ul
+                        class="dropdown-menu dropdown-menu-end airbnb-profile-menu shadow border-0 mt-2 rounded-4 p-2">
+                        <% if (!currUser) { %>
+                          <!-- Guest View -->
+                          <li>
+                            <a class="dropdown-item airbnb-menu-item fw-semibold" href="/signup">
+                              <i class="fa-solid fa-user-plus"></i>
+                              <span>Sign up</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="dropdown-item airbnb-menu-item" href="/login">
+                              <i class="fa-solid fa-right-to-bracket"></i>
+                              <span>Log in</span>
+                            </a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider my-2">
+                          </li>
+                          <li>
+                            <a class="dropdown-item airbnb-menu-item" href="/listings">
+                              <i class="fa-solid fa-compass"></i>
+                              <span>Explore Stays</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="dropdown-item airbnb-menu-item" href="/listings/new">
+                              <i class="fa-solid fa-circle-plus"></i>
+                              <span>Add New Listing</span>
+                            </a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider my-2">
+                          </li>
+                          <li>
+                            <a class="dropdown-item airbnb-menu-item text-muted" href="/listings">
+                              <i class="fa-solid fa-house"></i>
+                              <span>Home</span>
+                            </a>
+                          </li>
+                          <% } else { %>
+                            <!-- Logged-In View (Exact Airbnb Style) -->
+                             <li>
+                            <a class="dropdown-item airbnb-menu-item fw-semibold" href="/listings">
+                              <i class="fa-solid fa-house"></i>
+                              <span>Home</span>
+                            </a>
+                          </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item fw-semibold" href="/wishlists">
+                                <i class="fa-regular fa-heart"></i>
+                                <span>Wishlists</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item fw-semibold" href="/trips">
+                                <i class="fa-solid fa-compass"></i>
+                                <span>Trips</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item fw-semibold" href="/messages">
+                                <i class="fa-regular fa-message"></i>
+                                <span>Messages</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item fw-semibold" href="/profile">
+                                <i class="fa-regular fa-circle-user"></i>
+                                <span>Profile</span>
+                              </a>
+                            </li>
+
+                            <li>
+                              <hr class="dropdown-divider my-2">
+                            </li>
+
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="/listings">
+                                <i class="fa-solid fa-compass"></i>
+                                <span>Explore Stays</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="/listings/new">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Add New Listing</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="#">
+                                <i class="fa-regular fa-bell"></i>
+                                <span>Notifications</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="/profile">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Account settings</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="#">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Languages &amp; currency</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="#">
+                                <i class="fa-regular fa-circle-question"></i>
+                                <span>Help Centre</span>
+                              </a>
+                            </li>
+
+                            <li>
+                              <hr class="dropdown-divider my-2">
+                            </li>
+
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="#">
+                                <span>Refer a host</span>
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item" href="#">
+                                <span>Find a co-host</span>
+                              </a>
+                            </li>
+
+                            <li>
+                              <hr class="dropdown-divider my-2">
+                            </li>
+
+                            <li>
+                              <a class="dropdown-item airbnb-menu-item text-danger fw-semibold" href="/logout">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Log out</span>
+                              </a>
+                            </li>
+                            <% } %>
+                      </ul>
+                    </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 2: Interactive Airbnb-Style Search Bar & Popovers -->
+        <div class="search-row-wrapper w-100 d-flex justify-content-center pb-3 pt-1">
+          <div class="sn-search-wrapper position-relative mx-auto" id="snSearchWrapper">
+            <form action="/listings" method="GET" class="sn-search-pill" id="snSearchForm" autocomplete="off">
+              <!-- Hidden Inputs for Backend Query -->
+              <input type="hidden" name="checkIn" id="searchCheckIn" />
+              <input type="hidden" name="checkOut" id="searchCheckOut" />
+              <input type="hidden" name="flexTolerance" id="searchFlexTolerance" value="exact" />
+              <input type="hidden" name="flexibleLength" id="searchFlexLength" value="" />
+              <input type="hidden" name="flexibleMonths" id="searchFlexMonths" value="" />
+              <input type="hidden" name="guests" id="searchGuestsTotal" value="" />
+
+              <!-- WHERE -->
+              <div class="sn-search-seg" data-panel="where" id="segWhere">
+                <label class="sn-seg-label" for="searchWhereInput">Where</label>
+                <input
+                  type="text"
+                  name="q"
+                  id="searchWhereInput"
+                  class="sn-seg-input"
+                  placeholder="Search destinations"
+                  value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                />
+              </div>
+
+              <div class="sn-seg-divider"></div>
+
+              <!-- WHEN -->
+              <div class="sn-search-seg" data-panel="when" id="segWhen">
+                <span class="sn-seg-label">When</span>
+                <span class="sn-seg-value" id="searchWhenDisplay">Add dates</span>
+              </div>
+
+              <div class="sn-seg-divider"></div>
+
+              <!-- WHO + SEARCH BTN -->
+              <div class="sn-search-seg sn-seg-who" data-panel="who" id="segWho">
+                <div class="sn-who-text">
+                  <span class="sn-seg-label">Who</span>
+                  <span class="sn-seg-value" id="searchWhoDisplay">Add guests</span>
+                </div>
+
+                <button type="submit" class="sn-search-submit" id="snSearchSubmitBtn" aria-label="Search">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span class="sn-submit-label">Search</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- ==================== 1. WHERE POPOVER ==================== -->
+            <div class="sn-popover sn-popover-where d-none" id="panelWhere">
+              <div class="sn-popover-title">Suggested destinations</div>
+
+              <div class="sn-dest-list">
+                <button type="button" class="sn-dest-item" data-value="Nearby">
+                  <span class="sn-dest-icon bg-blue-soft"><i class="fa-solid fa-location-arrow"></i></span>
+                  <span>
+                    <span class="sn-dest-name">Nearby</span>
+                    <span class="sn-dest-sub">Find what's around you</span>
+                  </span>
+                </button>
+
+                <button type="button" class="sn-dest-item" data-value="New Delhi">
+                  <span class="sn-dest-icon bg-green-soft"><i class="fa-solid fa-archway"></i></span>
+                  <span>
+                    <span class="sn-dest-name">New Delhi, Delhi</span>
+                    <span class="sn-dest-sub">For sights like India Gate</span>
+                  </span>
+                </button>
+
+                <button type="button" class="sn-dest-item" data-value="Kolkata">
+                  <span class="sn-dest-icon bg-amber-soft"><i class="fa-solid fa-landmark"></i></span>
+                  <span>
+                    <span class="sn-dest-name">Kolkata, West Bengal</span>
+                    <span class="sn-dest-sub">For sights like Victoria Memorial</span>
+                  </span>
+                </button>
+
+                <button type="button" class="sn-dest-item" data-value="Bengaluru">
+                  <span class="sn-dest-icon bg-teal-soft"><i class="fa-solid fa-tree-city"></i></span>
+                  <span>
+                    <span class="sn-dest-name">Bengaluru, Karnataka</span>
+                    <span class="sn-dest-sub">For sights like Lalbagh Botanical Garden</span>
+                  </span>
+                </button>
+
+                <button type="button" class="sn-dest-item" data-value="Varanasi">
+                  <span class="sn-dest-icon bg-rose-soft"><i class="fa-solid fa-gopuram"></i></span>
+                  <span>
+                    <span class="sn-dest-name">Varanasi, Uttar Pradesh</span>
+                    <span class="sn-dest-sub">Popular with travellers near you</span>
+                  </span>
+                </button>
+
+                <button type="button" class="sn-dest-item" data-value="Patna">
+                  <span class="sn-dest-icon bg-indigo-soft"><i class="fa-solid fa-building-columns"></i></span>
+                  <span>
+                    <span class="sn-dest-name">Patna, Bihar</span>
+                    <span class="sn-dest-sub">Near you</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==================== 2. WHEN POPOVER ==================== -->
+            <div class="sn-popover sn-popover-when d-none" id="panelWhen">
+              <!-- Top Segmented Tabs -->
+              <div class="sn-when-tabs">
+                <button type="button" class="sn-when-tab active" data-tab="dates">Dates</button>
+                <button type="button" class="sn-when-tab" data-tab="flexible">Flexible</button>
+              </div>
+
+              <!-- DATES TAB -->
+              <div id="whenTabDates">
+                <div class="sn-cal-container">
+                  <button type="button" class="sn-cal-nav prev" id="calPrevBtn" aria-label="Previous month">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <div class="sn-cal-months" id="calMonthsGrid"></div>
+                  <button type="button" class="sn-cal-nav next" id="calNextBtn" aria-label="Next month">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+
+                <!-- Bottom Tolerance Pills -->
+                <div class="sn-flex-pills" id="tolerancePills">
+                  <button type="button" class="sn-flex-pill active" data-tol="exact">Exact dates</button>
+                  <button type="button" class="sn-flex-pill" data-tol="1">&plusmn; 1 day</button>
+                  <button type="button" class="sn-flex-pill" data-tol="2">&plusmn; 2 days</button>
+                  <button type="button" class="sn-flex-pill" data-tol="3">&plusmn; 3 days</button>
+                  <button type="button" class="sn-flex-pill" data-tol="7">&plusmn; 7 days</button>
+                  <button type="button" class="sn-flex-pill" data-tol="14">&plusmn; 14 days</button>
+                </div>
+              </div>
+
+              <!-- FLEXIBLE TAB -->
+              <div id="whenTabFlexible" class="d-none text-center">
+                <h6 class="fw-semibold text-dark mb-3 mt-2">How long would you like to stay?</h6>
+                <div class="d-flex justify-content-center gap-2 mb-4" id="flexLengthPills">
+                  <button type="button" class="sn-flex-pill" data-len="Weekend">Weekend</button>
+                  <button type="button" class="sn-flex-pill active" data-len="Week">Week</button>
+                  <button type="button" class="sn-flex-pill" data-len="Month">Month</button>
+                </div>
+
+                <h6 class="fw-semibold text-dark mb-3">When do you want to go?</h6>
+                <div class="sn-month-cards" id="flexMonthCards"></div>
+              </div>
+            </div>
+
+            <!-- ==================== 3. WHO POPOVER ==================== -->
+            <div class="sn-popover sn-popover-who d-none" id="panelWho">
+              <div class="sn-guest-row">
+                <div>
+                  <div class="sn-guest-title">Adults</div>
+                  <div class="sn-guest-sub">Ages 13 or above</div>
+                </div>
+                <div class="sn-counter">
+                  <button type="button" class="sn-cnt-btn" data-type="adults" data-dir="-1" disabled>&minus;</button>
+                  <span class="sn-cnt-val" id="cnt-adults">0</span>
+                  <button type="button" class="sn-cnt-btn" data-type="adults" data-dir="1">+</button>
+                </div>
+              </div>
+
+              <div class="sn-guest-row">
+                <div>
+                  <div class="sn-guest-title">Children</div>
+                  <div class="sn-guest-sub">Ages 2&ndash;12</div>
+                </div>
+                <div class="sn-counter">
+                  <button type="button" class="sn-cnt-btn" data-type="children" data-dir="-1" disabled>&minus;</button>
+                  <span class="sn-cnt-val" id="cnt-children">0</span>
+                  <button type="button" class="sn-cnt-btn" data-type="children" data-dir="1">+</button>
+                </div>
+              </div>
+
+              <div class="sn-guest-row">
+                <div>
+                  <div class="sn-guest-title">Infants</div>
+                  <div class="sn-guest-sub">Under 2</div>
+                </div>
+                <div class="sn-counter">
+                  <button type="button" class="sn-cnt-btn" data-type="infants" data-dir="-1" disabled>&minus;</button>
+                  <span class="sn-cnt-val" id="cnt-infants">0</span>
+                  <button type="button" class="sn-cnt-btn" data-type="infants" data-dir="1">+</button>
+                </div>
+              </div>
+
+              <div class="sn-guest-row border-0 pb-0">
+                <div>
+                  <div class="sn-guest-title">Pets</div>
+                  <div class="sn-guest-sub text-decoration-underline">Bringing a service animal?</div>
+                </div>
+                <div class="sn-counter">
+                  <button type="button" class="sn-cnt-btn" data-type="pets" data-dir="-1" disabled>&minus;</button>
+                  <span class="sn-cnt-val" id="cnt-pets">0</span>
+                  <button type="button" class="sn-cnt-btn" data-type="pets" data-dir="1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,360 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="listings-wrapper pt-2 pb-5">
+
+  <!-- Section Header + Tax Toggle Pill -->
+  <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-3">
+    <div>
+      <h4 class="section-heading mb-0">
+        <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+          Stays in "<%= searchQuery %>"
+        <% } else if (typeof currentCategory !== 'undefined' && currentCategory === 'hotels') { %>
+          Top hotels &amp; resorts <i class="fa-solid fa-chevron-right fs-6 ms-1"></i>
+        <% } else if (typeof currentCategory !== 'undefined' && currentCategory === 'homes') { %>
+          Cozy homes &amp; villas <i class="fa-solid fa-chevron-right fs-6 ms-1"></i>
+        <% } else { %>
+          Explore iconic stays &amp; hotels <i class="fa-solid fa-chevron-right fs-6 ms-1"></i>
+        <% } %>
+      </h4>
+      <p class="section-subheading mb-0">
+        Indian &amp; international guests often rate these stays highly
+      </p>
+    </div>
+
+    <!-- Modern StayNest Tax Toggle Pill -->
+    <div class="tax-toggle-box">
+      <div class="form-check form-switch form-check-reverse m-0 d-flex align-items-center">
+        <label class="form-check-label tax-toggle-label" for="taxSwitch">
+          <i class="fa-solid fa-receipt text-danger me-1"></i> Total after taxes
+        </label>
+        <input class="form-check-input tax-switch-input m-0" type="checkbox" role="switch" id="taxSwitch" />
+      </div>
+    </div>
+  </div>
+
+  <% if (allListings.length === 0) { %>
+    <!-- Empty Search / Filter State -->
+    <div class="empty-state-box text-center py-5 px-3 my-4 rounded-4 border bg-light">
+      <div class="empty-state-icon mx-auto mb-3">
+        <i class="fa-solid fa-magnifying-glass-location"></i>
+      </div>
+      <h4 class="fw-bold text-dark mb-1">
+        No stays found<% if (typeof searchQuery !== 'undefined' && searchQuery) { %> for "<%= searchQuery %>"<% } %>
+      </h4>
+      <p class="text-muted small mb-4">
+        Try searching a different city, country, or clearing your filters to explore all stays.
+      </p>
+      <a href="/listings" class="btn add-btn-pink rounded-pill px-4 py-2 fw-semibold">
+        Explore all stays
+      </a>
+    </div>
+  <% } else { %>
+
+    <%
+      const isFilteredView = (typeof searchQuery !== 'undefined' && searchQuery) || (typeof currentCategory !== 'undefined' && currentCategory);
+    %>
+
+    <% if (isFilteredView) { %>
+      <!-- =========================================================
+           FILTERED / ARROW CLICKED VIEW: Full Grid (Mobile 2-col, Desktop 5-col)
+           ========================================================= -->
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="sn-row-title mb-0">
+          <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+            All stays in "<%= searchQuery %>" (<%= allListings.length %>)
+          <% } else { %>
+            All <%= currentCategory %> (<%= allListings.length %>)
+          <% } %>
+        </h5>
+        <a href="/listings" class="small fw-semibold text-danger text-decoration-none">Clear filter</a>
+      </div>
+
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 g-md-4">
+        <% for (let listing of allListings) { %>
+          <%
+            let cardImg = "https://plus.unsplash.com/premium_photo-1682377521720-3a43955c8329?q=80&w=1166&auto=format&fit=crop";
+            if (listing.images && listing.images.length > 0 && listing.images[0].url) cardImg = listing.images[0].url;
+            else if (listing.image && listing.image.url) cardImg = listing.image.url;
+
+            let avgRating = null;
+            if (listing.reviews && listing.reviews.length > 0) {
+              avgRating = (listing.reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / listing.reviews.length).toFixed(2);
+            }
+            const isGuestFavourite = avgRating !== null && Number(avgRating) >= 4.5;
+            const isSaved = currUser && currUser.wishlist && currUser.wishlist.some(wId => wId.toString() === listing._id.toString());
+          %>
+          <div class="col">
+            <a href="/listings/<%= listing._id %>" class="sn-swipe-card d-block text-decoration-none">
+              <div class="sn-card-img-wrap">
+                <img src="<%= cardImg %>" alt="<%= listing.title %>" loading="lazy" />
+                <% if (isGuestFavourite) { %>
+                  <span class="sn-guest-pill"><i class="fa-solid fa-award text-danger me-1 d-none d-md-inline"></i>Guest favourite</span>
+                <% } %>
+                <button type="button" class="wishlist-btn sn-heart-btn <%= isSaved ? 'liked' : '' %>"
+                  data-listing-id="<%= listing._id %>" onclick="toggleWishlist(event, this)" aria-label="Save to wishlist">
+                  <i class="fa-solid fa-heart"></i>
+                </button>
+              </div>
+              <div class="sn-card-info">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <h6 class="sn-card-title text-truncate mb-0"><%= listing.title %></h6>
+                  <span class="listing-rating flex-shrink-0">
+                    <% if (avgRating !== null) { %>
+                      <i class="fa-solid fa-star"></i>
+                      <span class="fw-semibold text-dark"><%= avgRating %></span>
+                    <% } else { %>
+                      <span class="new-rating-badge">New</span>
+                    <% } %>
+                  </span>
+                </div>
+                <p class="listing-location text-truncate mb-0"><%= listing.location %>, <%= listing.country %></p>
+                <p class="listing-price mb-0">
+                  <span class="price-amount" data-base-price="<%= listing.price %>">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                  <span class="price-unit">for 1 night</span>
+                  <span class="tax-info d-none">incl. 18% GST</span>
+                </p>
+              </div>
+            </a>
+          </div>
+        <% } %>
+      </div>
+
+    <% } else { %>
+      <!-- =========================================================
+           HOME VIEW (MOBILE + LAPTOP): Wishlist, Recent, City & Country Rows
+           ========================================================= -->
+      <%
+        const savedListings = (currUser && currUser.wishlist && currUser.wishlist.length > 0)
+          ? allListings.filter(l => currUser.wishlist.some(wId => wId.toString() === l._id.toString()))
+          : [];
+
+        const cityMap = {};
+        const countryMap = {};
+        allListings.forEach(l => {
+          const cityRaw = (l.location || "").split(",").pop().trim() || "Popular";
+          if (!cityMap[cityRaw]) cityMap[cityRaw] = [];
+          cityMap[cityRaw].push(l);
+
+          const countryRaw = (l.country || "India").trim();
+          if (!countryMap[countryRaw]) countryMap[countryRaw] = [];
+          countryMap[countryRaw].push(l);
+        });
+
+        const feedSections = [];
+
+        if (savedListings.length > 0) {
+          feedSections.push({ title: "Your saved wishlists", link: "/wishlists", items: savedListings });
+        }
+
+        Object.keys(cityMap).slice(0, 5).forEach(city => {
+          feedSections.push({
+            title: `Stays in ${city}`,
+            link: `/listings?q=${encodeURIComponent(city)}`,
+            items: cityMap[city],
+          });
+        });
+
+        Object.keys(countryMap).slice(0, 3).forEach(country => {
+          feedSections.push({
+            title: `Explore ${country}`,
+            link: `/listings?q=${encodeURIComponent(country)}`,
+            items: countryMap[country],
+          });
+        });
+      %>
+
+      <div class="sn-feed-rows">
+        <!-- Recently Viewed Row (Auto-hydrated from localStorage on both Mobile & Laptop) -->
+        <div class="sn-row-section mb-4 mb-md-5 d-none" id="recentlyViewedSection">
+          <div class="d-flex align-items-center justify-content-between mb-2 mb-md-3">
+            <h5 class="sn-row-title mb-0">Recently viewed</h5>
+            <a href="/listings" class="sn-row-arrow" aria-label="View all">
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="sn-swipe-track" id="recentlyViewedTrack"></div>
+        </div>
+
+        <!-- Wishlist + City-wise + Country-wise Rows -->
+        <% for (let sec of feedSections) { %>
+          <div class="sn-row-section mb-4 mb-md-5">
+            <div class="d-flex align-items-center justify-content-between mb-2 mb-md-3">
+              <h5 class="sn-row-title mb-0"><%= sec.title %></h5>
+              <a href="<%= sec.link %>" class="sn-row-arrow" aria-label="View all in <%= sec.title %>">
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="sn-swipe-track">
+              <% for (let listing of sec.items) { %>
+                <%
+                  let cardImg = "https://plus.unsplash.com/premium_photo-1682377521720-3a43955c8329?q=80&w=1166&auto=format&fit=crop";
+                  if (listing.images && listing.images.length > 0 && listing.images[0].url) cardImg = listing.images[0].url;
+                  else if (listing.image && listing.image.url) cardImg = listing.image.url;
+
+                  let avgRating = null;
+                  if (listing.reviews && listing.reviews.length > 0) {
+                    avgRating = (listing.reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / listing.reviews.length).toFixed(2);
+                  }
+                  const isGuestFavourite = avgRating !== null && Number(avgRating) >= 4.5;
+                  const isSaved = currUser && currUser.wishlist && currUser.wishlist.some(wId => wId.toString() === listing._id.toString());
+                %>
+                <a href="/listings/<%= listing._id %>" class="sn-swipe-card text-decoration-none"
+                  data-id="<%= listing._id %>"
+                  data-title="<%= listing.title %>"
+                  data-location="<%= listing.location %>, <%= listing.country %>"
+                  data-img="<%= cardImg %>"
+                  data-price="<%= listing.price %>"
+                  data-rating="<%= avgRating || '' %>"
+                  data-fav="<%= isGuestFavourite ? '1' : '0' %>"
+                  data-saved="<%= isSaved ? '1' : '0' %>">
+                  <div class="sn-card-img-wrap">
+                    <img src="<%= cardImg %>" alt="<%= listing.title %>" loading="lazy" />
+                    <% if (isGuestFavourite) { %>
+                      <span class="sn-guest-pill"><i class="fa-solid fa-award text-danger me-1 d-none d-md-inline"></i>Guest favourite</span>
+                    <% } %>
+                    <button type="button" class="wishlist-btn sn-heart-btn <%= isSaved ? 'liked' : '' %>"
+                      data-listing-id="<%= listing._id %>" onclick="toggleWishlist(event, this)" aria-label="Save to wishlist">
+                      <i class="fa-solid fa-heart"></i>
+                    </button>
+                  </div>
+                  <div class="sn-card-info">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                      <h6 class="sn-card-title text-truncate mb-0"><%= listing.title %></h6>
+                      <span class="listing-rating flex-shrink-0">
+                        <% if (avgRating !== null) { %>
+                          <i class="fa-solid fa-star"></i>
+                          <span class="fw-semibold text-dark"><%= avgRating %></span>
+                        <% } else { %>
+                          <span class="new-rating-badge">New</span>
+                        <% } %>
+                      </span>
+                    </div>
+                    <p class="listing-location text-truncate mb-0 d-none d-md-block"><%= listing.location %>, <%= listing.country %></p>
+                    <p class="listing-price mb-0">
+                      <span class="price-amount" data-base-price="<%= listing.price %>">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                      <span class="price-unit">for 1 night</span>
+                      <span class="tax-info d-none">incl. 18% GST</span>
+                    </p>
+                  </div>
+                </a>
+              <% } %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+
+  <% } %>
+</div>
+
+<!-- Tax Toggle (+18% GST), Wishlist Toggle, Recently Viewed & Smart Tab Opening -->
+<script>
+  // 1. Tax Toggle Switch
+  const taxSwitch = document.getElementById("taxSwitch");
+  if (taxSwitch) {
+    taxSwitch.addEventListener("change", () => {
+      const showTax = taxSwitch.checked;
+      document.querySelectorAll(".price-amount").forEach((el) => {
+        const basePrice = Number(el.dataset.basePrice);
+        if (isNaN(basePrice)) return;
+        const finalPrice = showTax ? Math.round(basePrice * 1.18) : basePrice;
+        el.innerHTML = `&#8377;${finalPrice.toLocaleString("en-IN")}`;
+      });
+      document.querySelectorAll(".tax-info").forEach((info) => {
+        info.classList.toggle("d-none", !showTax);
+      });
+    });
+  }
+
+  // 2. Working Wishlist Toggle (Syncs across all rows on Mobile & Desktop)
+  async function toggleWishlist(event, btn) {
+    event.preventDefault();
+    event.stopPropagation();
+    const listingId = btn.dataset.listingId;
+    try {
+      const res = await fetch(`/wishlists/${listingId}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.redirected || res.status === 401) {
+        window.location.href = "/login";
+        return;
+      }
+      const data = await res.json();
+      document.querySelectorAll(`.wishlist-btn[data-listing-id="${listingId}"]`).forEach((b) => {
+        b.classList.toggle("liked", data.saved);
+      });
+    } catch (err) {
+      console.error("Wishlist toggle error:", err);
+    }
+  }
+
+  // 3. Recently Viewed Row (Mobile + Laptop)
+  (function () {
+    const section = document.getElementById("recentlyViewedSection");
+    const track = document.getElementById("recentlyViewedTrack");
+    if (!section || !track) return;
+
+    try {
+      const recentIds = JSON.parse(localStorage.getItem("sn_recently_viewed") || "[]");
+      if (!recentIds.length) return;
+
+      const cardMap = new Map();
+      document.querySelectorAll(".sn-swipe-card[data-id]").forEach((el) => {
+        if (!cardMap.has(el.dataset.id)) cardMap.set(el.dataset.id, el.dataset);
+      });
+
+      const matched = recentIds.map((id) => cardMap.get(id)).filter(Boolean);
+      if (!matched.length) return;
+
+      track.innerHTML = matched.map((d) => `
+        <a href="/listings/${d.id}" class="sn-swipe-card text-decoration-none">
+          <div class="sn-card-img-wrap">
+            <img src="${d.img}" alt="${d.title}" loading="lazy" />
+            ${d.fav === "1" ? `<span class="sn-guest-pill"><i class="fa-solid fa-award text-danger me-1 d-none d-md-inline"></i>Guest favourite</span>` : ""}
+            <button type="button" class="wishlist-btn sn-heart-btn ${d.saved === "1" ? "liked" : ""}"
+              data-listing-id="${d.id}" onclick="toggleWishlist(event, this)" aria-label="Save to wishlist">
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+          <div class="sn-card-info">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="sn-card-title text-truncate mb-0">${d.title}</h6>
+              <span class="listing-rating flex-shrink-0">
+                ${d.rating ? `<i class="fa-solid fa-star"></i> <span class="fw-semibold text-dark">${d.rating}</span>` : `<span class="new-rating-badge">New</span>`}
+              </span>
+            </div>
+            <p class="listing-location text-truncate mb-0 d-none d-md-block">${d.location || ""}</p>
+            <p class="listing-price mb-0">
+              <span class="price-amount" data-base-price="${d.price}">&#8377;${Number(d.price).toLocaleString("en-IN")}</span>
+              <span class="price-unit">for 1 night</span>
+              <span class="tax-info d-none">incl. 18% GST</span>
+            </p>
+          </div>
+        </a>
+      `).join("");
+
+      section.classList.remove("d-none");
+    } catch (e) {
+      console.error("Recently viewed render error:", e);
+    }
+  })();
+
+  // 4. Desktop = New Tab | Mobile = Same Tab
+  document.addEventListener("click", (e) => {
+    const cardLink = e.target.closest(".sn-swipe-card, .listing-card-link");
+    if (!cardLink) return;
+
+    // Wishlist heart button par click hone par ignore karo
+    if (e.target.closest(".wishlist-btn")) return;
+
+    if (window.innerWidth >= 768) {
+      cardLink.setAttribute("target", "_blank");
+      cardLink.setAttribute("rel", "noopener noreferrer");
+    } else {
+      cardLink.removeAttribute("target");
+      cardLink.removeAttribute("rel");
+    }
+  });
+</script>

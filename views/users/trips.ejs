@@ -1,0 +1,78 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="listings-wrapper pt-3 pb-5">
+  <div class="mb-4">
+    <h3 class="section-heading mb-1">
+      <i class="fa-solid fa-compass text-danger me-2"></i>Your Trips
+    </h3>
+    <p class="section-subheading mb-0">
+      <%= trips.length %> <%= trips.length === 1 ? "upcoming stay" : "upcoming stays" %>
+    </p>
+  </div>
+
+  <% if (trips.length === 0) { %>
+    <div class="text-center py-5 border rounded-4 bg-light">
+      <i class="fa-solid fa-suitcase-rolling fs-1 text-muted mb-3"></i>
+      <h5 class="fw-bold text-dark">No trips booked yet!</h5>
+      <p class="text-muted small mb-3">Time to dust off your bags and start planning your next adventure.</p>
+      <a href="/listings" class="btn add-btn-pink rounded-pill px-4 py-2 fw-semibold">
+        Start exploring
+      </a>
+    </div>
+  <% } else { %>
+    <div class="row g-4">
+      <% for (let trip of trips) { %>
+        <% if (!trip.listing) continue; %>
+        <%
+          let tripImg = "https://plus.unsplash.com/premium_photo-1682377521720-3a43955c8329?q=80&w=1166&auto=format&fit=crop";
+          if (trip.listing.images && trip.listing.images.length > 0 && trip.listing.images[0].url) {
+            tripImg = trip.listing.images[0].url;
+          } else if (trip.listing.image && trip.listing.image.url) {
+            tripImg = trip.listing.image.url;
+          }
+        %>
+        <div class="col-12 col-md-6">
+          <div class="card border rounded-4 overflow-hidden shadow-sm h-100">
+            <div class="row g-0 h-100">
+              <div class="col-4">
+                <img src="<%= tripImg %>" class="w-100 h-100 object-fit-cover" alt="<%= trip.listing.title %>" />
+              </div>
+              <div class="col-8">
+                <div class="card-body d-flex flex-column justify-content-between h-100">
+                  <div>
+                    <h6 class="fw-bold mb-1 text-dark"><%= trip.listing.title %></h6>
+                    <p class="text-muted small mb-2">
+                      <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                      <%= trip.listing.location %>, <%= trip.listing.country %>
+                    </p>
+                    <p class="small mb-1">
+                      <strong>Dates:</strong>
+                      <%= new Date(trip.checkIn).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) %>
+                      –
+                      <%= new Date(trip.checkOut).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+                    </p>
+                    <p class="small mb-2">
+                      <strong>Guests:</strong> <%= trip.guestsCount %> &middot;
+                      <strong>Total:</strong> ₹<%= trip.totalPrice.toLocaleString("en-IN") %>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mt-2">
+                    <a href="/listings/<%= trip.listing._id %>" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                      View Stay
+                    </a>
+                    <form action="/trips/<%= trip._id %>?_method=DELETE" method="POST" class="m-0">
+                      <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none fw-semibold px-1">
+                        Cancel
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</div>

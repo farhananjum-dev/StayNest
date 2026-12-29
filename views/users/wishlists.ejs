@@ -1,0 +1,98 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="listings-wrapper pt-3 pb-5">
+  <div class="mb-4">
+    <h3 class="section-heading mb-1">
+      <i class="fa-solid fa-heart text-danger me-2"></i>Your Wishlists
+    </h3>
+    <p class="section-subheading mb-0">
+      <%= wishlists.length %> <%= wishlists.length === 1 ? "saved stay" : "saved stays" %>
+    </p>
+  </div>
+
+  <% if (wishlists.length === 0) { %>
+    <!-- Empty State -->
+    <div class="text-center py-5 border rounded-4 bg-light">
+      <i class="fa-regular fa-heart fs-1 text-muted mb-3"></i>
+      <h5 class="fw-bold text-dark">No saved stays yet</h5>
+      <p class="text-muted small mb-3">Tap the heart icon on any listing to save it here for later.</p>
+      <a href="/listings" class="btn add-btn-pink rounded-pill px-4 py-2 fw-semibold">
+        Explore stays
+      </a>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4">
+      <% for (let listing of wishlists) { %>
+        <%
+          let cardImg = "https://plus.unsplash.com/premium_photo-1682377521720-3a43955c8329?q=80&w=1166&auto=format&fit=crop";
+          if (listing.images && listing.images.length > 0 && listing.images[0].url) {
+            cardImg = listing.images[0].url;
+          } else if (listing.image && listing.image.url) {
+            cardImg = listing.image.url;
+          }
+
+          let avgRating = null;
+          if (listing.reviews && listing.reviews.length > 0) {
+            const total = listing.reviews.reduce((sum, r) => sum + (r.rating || 0), 0);
+            avgRating = (total / listing.reviews.length).toFixed(2);
+          }
+        %>
+        <div class="col" id="wishlist-card-<%= listing._id %>">
+          <a href="/listings/<%= listing._id %>" class="listing-card-link">
+            <div class="card airbnb-card border-0 h-100">
+              <div class="card-img-wrapper">
+                <img src="<%= cardImg %>" class="airbnb-card-img" alt="<%= listing.title %>" loading="lazy" />
+
+                <button
+                  type="button"
+                  class="wishlist-btn liked"
+                  data-listing-id="<%= listing._id %>"
+                  onclick="removeWishlistCard(event, this)"
+                  aria-label="Remove from wishlist"
+                >
+                  <i class="fa-solid fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="card-body px-0 pt-2 pb-0">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <h6 class="listing-title text-truncate mb-0"><%= listing.title %></h6>
+                  <span class="listing-rating flex-shrink-0">
+                    <% if (avgRating !== null) { %>
+                      <i class="fa-solid fa-star"></i>
+                      <span class="fw-semibold text-dark"><%= avgRating %></span>
+                    <% } else { %>
+                      <span class="new-rating-badge">New</span>
+                    <% } %>
+                  </span>
+                </div>
+                <p class="listing-location text-truncate mb-0"><%= listing.location %>, <%= listing.country %></p>
+                <p class="listing-price mb-0">
+                  <span class="price-amount">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                  <span class="price-unit">for 1 night</span>
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  async function removeWishlistCard(event, btn) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const listingId = btn.dataset.listingId;
+    const res = await fetch(`/wishlists/${listingId}/toggle`, { method: "POST" });
+    const data = await res.json();
+
+    if (!data.saved) {
+      const card = document.getElementById(`wishlist-card-${listingId}`);
+      if (card) card.remove();
+      if (data.count === 0) window.location.reload();
+    }
+  }
+</script>

@@ -1,0 +1,124 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <!-- Top Modal-Style Header -->
+    <div class="auth-card-header">
+      <a href="/listings" class="auth-back-btn" title="Back to listings">
+        <i class="fa-solid fa-xmark"></i>
+      </a>
+      <span class="auth-header-title">Log in</span>
+      <span class="auth-header-spacer"></span>
+    </div>
+
+    <div class="auth-card-body">
+      <h2 class="auth-welcome">Welcome back</h2>
+      <p class="auth-subtitle">Log in to manage your trips, reviews, and listings.</p>
+
+      <form action="/login" method="POST" id="loginForm" class="needs-validation" novalidate>
+        <!-- Username Field -->
+        <div class="auth-field-wrap">
+          <label for="username" class="auth-label">Username</label>
+          <div class="auth-input-shell">
+            <i class="fa-regular fa-user auth-input-icon"></i>
+            <input
+              name="username"
+              id="username"
+              type="text"
+              class="auth-input"
+              placeholder="Enter your username"
+              required
+              autocomplete="username"
+            />
+          </div>
+          <div class="auth-error-msg">Username is required.</div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="auth-field-wrap">
+          <label for="password" class="auth-label">Password</label>
+          <div class="auth-input-shell">
+            <i class="fa-solid fa-lock auth-input-icon"></i>
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="auth-input"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="auth-eye-btn"
+              id="toggleLoginPassword"
+              aria-label="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="auth-error-msg">Password is required.</div>
+        </div>
+
+        <button type="submit" class="auth-submit-btn mt-2">Log in</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>or</span>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account?
+        <a href="/signup" class="auth-link">Sign up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Password Show / Hide Toggle
+  const toggleBtn = document.getElementById("toggleLoginPassword");
+  const passwordInput = document.getElementById("password");
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      toggleBtn.innerHTML = isPassword
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+    });
+  }
+
+  // Live Custom Validation for auth-input-shell
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      const fields = loginForm.querySelectorAll(".auth-field-wrap");
+      let isValid = true;
+
+      fields.forEach((wrap) => {
+        const input = wrap.querySelector(".auth-input");
+        if (!input.checkValidity()) {
+          wrap.classList.add("has-error");
+          isValid = false;
+        } else {
+          wrap.classList.remove("has-error");
+        }
+      });
+
+      if (!isValid) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+
+    loginForm.querySelectorAll(".auth-input").forEach((input) => {
+      input.addEventListener("input", () => {
+        const wrap = input.closest(".auth-field-wrap");
+        if (input.checkValidity()) {
+          wrap.classList.remove("has-error");
+        }
+      });
+    });
+  }
+</script>

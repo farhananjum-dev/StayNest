@@ -1,0 +1,137 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="listings-wrapper pt-3 pb-5">
+  <div class="mb-3">
+    <h3 class="section-heading mb-0">
+      <i class="fa-regular fa-message text-danger me-2"></i>Messages
+    </h3>
+    <p class="section-subheading mb-0">Chat directly with hosts and guests on StayNest</p>
+  </div>
+
+  <div class="sn-chat-container border rounded-4 overflow-hidden bg-white shadow-sm">
+    <div class="row g-0 h-100">
+
+      <!-- LEFT SIDEBAR: Conversations List -->
+      <div class="col-12 col-md-4 border-end sn-chat-sidebar">
+        <div class="p-3 border-bottom fw-bold text-dark small text-uppercase">
+          Inbox (<%= conversations.length %>)
+        </div>
+
+        <% if (conversations.length === 0 && !activeUser) { %>
+          <div class="p-4 text-center text-muted small">
+            <i class="fa-regular fa-comments fs-2 mb-2 d-block"></i>
+            No conversations yet. Visit any listing and click <strong>Message host</strong> to start chatting!
+          </div>
+        <% } else { %>
+          <div class="sn-conv-list">
+            <% for (let conv of conversations) { %>
+              <%
+                const isSelected = activeUser && activeUser._id.toString() === conv.user._id.toString();
+              %>
+              <a href="/messages?with=<%= conv.user._id %>"
+                class="sn-conv-item text-decoration-none <%= isSelected ? 'active' : '' %>">
+                <% if (conv.user.avatar && conv.user.avatar.url) { %>
+                  <img src="<%= conv.user.avatar.url %>" class="sn-conv-avatar" alt="<%= conv.user.username %>" />
+                <% } else { %>
+                  <div class="sn-conv-avatar-fallback">
+                    <%= conv.user.username.charAt(0).toUpperCase() %>
+                  </div>
+                <% } %>
+                <div class="flex-grow-1 min-w-0">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-dark text-truncate">@<%= conv.user.username %></span>
+                    <span class="text-muted" style="font-size: 0.7rem;">
+                      <%= new Date(conv.lastTime).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) %>
+                    </span>
+                  </div>
+                  <div class="text-muted small text-truncate"><%= conv.lastMessage %></div>
+                </div>
+              </a>
+            <% } %>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- RIGHT PANEL: Active Chat Window -->
+      <div class="col-12 col-md-8 d-flex flex-column sn-chat-main">
+        <% if (!activeUser) { %>
+          <div class="m-auto text-center p-5">
+            <div class="empty-state-icon mx-auto mb-3">
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <h5 class="fw-bold text-dark mb-1">Select a conversation</h5>
+            <p class="text-muted small mb-3">Choose a chat from the left or message a host from any listing page.</p>
+            <a href="/listings" class="btn add-btn-pink rounded-pill px-4 py-2 fw-semibold">Explore stays</a>
+          </div>
+        <% } else { %>
+          <!-- Chat Header -->
+          <div class="p-3 border-bottom d-flex align-items-center gap-3 bg-light">
+            <% if (activeUser.avatar && activeUser.avatar.url) { %>
+              <img src="<%= activeUser.avatar.url %>" class="sn-conv-avatar" alt="<%= activeUser.username %>" />
+            <% } else { %>
+              <div class="sn-conv-avatar-fallback">
+                <%= activeUser.username.charAt(0).toUpperCase() %>
+              </div>
+            <% } %>
+            <div>
+              <div class="fw-bold text-dark">@<%= activeUser.username %></div>
+              <div class="text-muted small">StayNest Member</div>
+            </div>
+          </div>
+
+          <!-- Messages Feed -->
+          <div class="sn-chat-messages flex-grow-1 p-3 p-md-4" id="chatMessagesBox">
+            <% if (chatMessages.length === 0) { %>
+              <div class="text-center text-muted small my-auto py-5">
+                Start your conversation with <strong>@<%= activeUser.username %></strong> below!
+              </div>
+            <% } else { %>
+              <% for (let msg of chatMessages) { %>
+                <% const isMine = msg.sender._id.toString() === currUser._id.toString(); %>
+                <div class="sn-msg-row <%= isMine ? 'mine' : 'theirs' %>">
+                  <div class="sn-msg-bubble">
+                    <% if (msg.listing && msg.listing.title) { %>
+                      <div class="sn-msg-listing-tag">
+                        <i class="fa-solid fa-house-chimney me-1"></i><%= msg.listing.title %>
+                      </div>
+                    <% } %>
+                    <div><%= msg.body %></div>
+                    <div class="sn-msg-time">
+                      <%= new Date(msg.createdAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) %>
+                    </div>
+                  </div>
+                </div>
+              <% } %>
+            <% } %>
+          </div>
+
+          <!-- Message Input Bar -->
+          <form action="/messages/<%= activeUser._id %>" method="POST" class="p-3 border-top bg-white d-flex gap-2">
+            <% if (typeof activeListingId !== 'undefined' && activeListingId) { %>
+              <input type="hidden" name="listingId" value="<%= activeListingId %>" />
+            <% } %>
+            <input
+              type="text"
+              name="body"
+              class="form-control rounded-pill px-3"
+              placeholder="Write a message to @<%= activeUser.username %>..."
+              required
+              autocomplete="off"
+            />
+            <button type="submit" class="btn add-btn-pink rounded-pill px-4 fw-semibold flex-shrink-0">
+              <i class="fa-solid fa-paper-plane me-1"></i> Send
+            </button>
+          </form>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById("chatMessagesBox");
+  if (chatBox) {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>

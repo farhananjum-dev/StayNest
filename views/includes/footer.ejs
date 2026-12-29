@@ -1,0 +1,152 @@
+<footer class="airbnb-footer">
+  <div class="footer-container">
+
+    <!-- Top Section: 3-Column Links Grid -->
+    <div class="footer-grid">
+
+      <!-- Column 1: Support -->
+      <div class="footer-col">
+        <h6 class="footer-col-title">Support</h6>
+        <ul class="footer-links">
+          <li><a href="/listings">Help Centre</a></li>
+          <li><a href="/messages">Get help with a booking</a></li>
+          <li><a href="/listings">StayCover protection</a></li>
+          <li><a href="/listings">Cancellation options</a></li>
+          <li><a href="/listings">Safety &amp; trust guidelines</a></li>
+          <li><a href="/messages">Report a concern</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Hosting -->
+      <div class="footer-col">
+        <h6 class="footer-col-title">Hosting</h6>
+        <ul class="footer-links">
+          <li><a href="/listings/new">List your home</a></li>
+          <li><a href="/listings/new?category=hotels">List your hotel</a></li>
+          <li><a href="/profile">Manage your listings</a></li>
+          <li><a href="/messages">Host inbox</a></li>
+          <li><a href="/listings">Hosting resources</a></li>
+          <li><a href="/listings">Hosting responsibly</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: StayNest -->
+      <div class="footer-col">
+        <h6 class="footer-col-title">StayNest</h6>
+        <ul class="footer-links">
+          <li><a href="/listings">Explore all stays</a></li>
+          <li><a href="/listings?category=homes">Cozy homes &amp; villas</a></li>
+          <li><a href="/listings?category=hotels">Top hotels &amp; resorts</a></li>
+          <li><a href="/wishlists">Your saved wishlists</a></li>
+          <li><a href="/trips">Your trips &amp; bookings</a></li>
+          <li><a href="/profile">Your account</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="footer-divider" />
+
+    <!-- Bottom Bar: Legal + Locale + Socials -->
+    <div class="footer-bottom">
+      <div class="footer-left">
+        <span>&copy; 2027 StayNest, Inc.</span>
+        <span class="footer-dot">&middot;</span>
+        <a href="/listings">Privacy</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="/listings">Terms</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="/listings">Company details</a>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-locale">
+          <i class="fa-solid fa-globe me-1"></i> English (IN)
+        </span>
+        <span class="footer-locale">
+          &#8377; INR
+        </span>
+        <div class="footer-socials">
+          <a href="https://github.com/farhananjum-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/md-farhan-anjum-32b99a363/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://x.com/MdFarhanAnjum07" target="_blank" rel="noopener noreferrer" aria-label="X" title="X (Twitter)">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/iamfrn07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Developer Signature -->
+    <div class="footer-credit">
+      <p class="footer-credit-text mb-0">
+        Engineered &amp; Designed by
+        <a
+          href="https://farhananjum-dev.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-dev-badge"
+          title="Visit FRN Portfolio"
+        >
+          <span>FRN</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <span class="footer-credit-sep">&middot;</span>
+        <span class="footer-credit-role">Full-Stack Web Application</span>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     FIXED MOBILE & TABLET BOTTOM NAVIGATION BAR (< 992px)
+     ========================================================================== -->
+<nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+  <a
+    href="/listings"
+    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && (currentPath === '/' || currentPath === '/listings')) ? 'active' : '' %>"
+  >
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Explore</span>
+  </a>
+
+  <a
+    href="/wishlists"
+    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/wishlists')) ? 'active' : '' %>"
+  >
+    <i class="fa-regular fa-heart"></i>
+    <span>Wishlists</span>
+  </a>
+
+  <a
+    href="/trips"
+    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/trips')) ? 'active' : '' %>"
+  >
+    <i class="fa-solid fa-compass"></i>
+    <span>Trips</span>
+  </a>
+
+  <a
+    href="/messages"
+    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/messages')) ? 'active' : '' %>"
+  >
+    <i class="fa-regular fa-message"></i>
+    <span>Messages</span>
+  </a>
+
+  <a
+    href="<%= currUser ? '/profile' : '/login' %>"
+    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && (currentPath.startsWith('/profile') || currentPath.startsWith('/login'))) ? 'active' : '' %>"
+  >
+    <i class="fa-regular fa-circle-user"></i>
+    <span><%= currUser ? 'Profile' : 'Log in' %></span>
+  </a>
+</nav>

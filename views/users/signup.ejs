@@ -1,0 +1,148 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <!-- Top Modal-Style Header -->
+    <div class="auth-card-header">
+      <a href="/listings" class="auth-back-btn" title="Back to listings">
+        <i class="fa-solid fa-xmark"></i>
+      </a>
+      <span class="auth-header-title">Sign up</span>
+      <span class="auth-header-spacer"></span>
+    </div>
+
+    <div class="auth-card-body">
+      <h2 class="auth-welcome">Welcome to StayNest</h2>
+      <p class="auth-subtitle">Join to discover stays, share reviews, and host your own place.</p>
+
+      <form action="/signup" method="POST" id="signupForm" class="needs-validation" novalidate>
+        <!-- Username Field -->
+        <div class="auth-field-wrap">
+          <label for="username" class="auth-label">Username</label>
+          <div class="auth-input-shell">
+            <i class="fa-regular fa-user auth-input-icon"></i>
+            <input
+              name="username"
+              id="username"
+              type="text"
+              class="auth-input"
+              placeholder="e.g. farhan_stays"
+              required
+              autocomplete="username"
+            />
+          </div>
+          <div class="auth-error-msg">Username is required.</div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="auth-field-wrap">
+          <label for="email" class="auth-label">Email</label>
+          <div class="auth-input-shell">
+            <i class="fa-regular fa-envelope auth-input-icon"></i>
+            <input
+              name="email"
+              id="email"
+              type="email"
+              class="auth-input"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="auth-error-msg">Please enter a valid email address.</div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="auth-field-wrap">
+          <label for="password" class="auth-label">Password</label>
+          <div class="auth-input-shell">
+            <i class="fa-solid fa-lock auth-input-icon"></i>
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="auth-input"
+              placeholder="Create a strong password"
+              minlength="6"
+              required
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="auth-eye-btn"
+              id="togglePassword"
+              aria-label="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="auth-error-msg">Password must be at least 6 characters long.</div>
+        </div>
+
+        <p class="auth-terms">
+          By selecting <strong>Agree and continue</strong>, you agree to StayNest's community guidelines. Your password is encrypted and never shared.
+        </p>
+
+        <button type="submit" class="auth-submit-btn">Agree and continue</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>or</span>
+      </div>
+
+      <div class="auth-footer">
+        Already have an account?
+        <a href="/login" class="auth-link">Log in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Password Show / Hide Toggle
+  const toggleBtn = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      toggleBtn.innerHTML = isPassword
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+    });
+  }
+
+  // Live Custom Validation for auth-input-shell
+  const signupForm = document.getElementById("signupForm");
+  if (signupForm) {
+    signupForm.addEventListener("submit", (e) => {
+      const fields = signupForm.querySelectorAll(".auth-field-wrap");
+      let isValid = true;
+
+      fields.forEach((wrap) => {
+        const input = wrap.querySelector(".auth-input");
+        if (!input.checkValidity()) {
+          wrap.classList.add("has-error");
+          isValid = false;
+        } else {
+          wrap.classList.remove("has-error");
+        }
+      });
+
+      if (!isValid) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+
+    // Jaise hi user type kare aur field valid ho, error hat jaye
+    signupForm.querySelectorAll(".auth-input").forEach((input) => {
+      input.addEventListener("input", () => {
+        const wrap = input.closest(".auth-field-wrap");
+        if (input.checkValidity()) {
+          wrap.classList.remove("has-error");
+        }
+      });
+    });
+  }
+</script>
