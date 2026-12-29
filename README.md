@@ -13,8 +13,9 @@
 ---
 
 ## 🌐 Live Demo
-- **Live URL:** `https://your-staynest-link.onrender.com` *(Render deploy hone ke baad update kar dena)*
-- **GitHub Repository:** `https://github.com/farhananjum-dev/StayNest` *(Apne exact repo link se replace kar dena)*
+
+- **Live URL:** [https://staynest-qff4.onrender.com](https://staynest-qff4.onrender.com)
+- **GitHub Repository:** [https://github.com/farhananjum-dev/StayNest](https://github.com/farhananjum-dev/StayNest)
 
 ---
 
