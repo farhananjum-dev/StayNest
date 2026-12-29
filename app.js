@@ -73,11 +73,6 @@ const sessionOptions = {
     },
 };
 
-// Root Route
-// app.get("/", (req, res) => {
-//     res.send("Hi, i am root");
-// });
-
 app.use(session(sessionOptions));
 app.use(flash());
 
@@ -99,18 +94,14 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get("/registerUser", async (req, res) => {
-    let fakeUser = new User({
-        email: "student@gmail.com",
-        username: "Sigma-student",
-    });
-    let registeredUser = await User.register(fakeUser, "helloworld");
-    res.send(registeredUser);
+// Root Route: Seedha /listings par redirect karega
+app.get("/", (req, res) => {
+    res.redirect("/listings");
 });
 
-// Express Routers Mount (Listings & Reviews)
+// Express Routers Mount (Listings, Reviews & Users)
 app.use("/listings", listingRouter);
-app.use("/listings/:id/reviews", reviewRouter); 
+app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
 // 404 Handler: Koi bhi unknown URL hit hone par error throw karta hai
@@ -124,7 +115,8 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render("error.ejs", { message });
 });
 
-// Server Start
-app.listen(8080, () => {
-    console.log("server is listening to port 8080");
+// Server Start (Render ke dynamic port ke saath)
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+    console.log(`server is listening to port ${port}`);
 });
