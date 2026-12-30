@@ -110,6 +110,7 @@
      FIXED MOBILE & TABLET BOTTOM NAVIGATION BAR (< 992px)
      ========================================================================== -->
 <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+  <!-- Explore: Hamesha dikhega -->
   <a
     href="/listings"
     class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && (currentPath === '/' || currentPath === '/listings')) ? 'active' : '' %>"
@@ -118,6 +119,7 @@
     <span>Explore</span>
   </a>
 
+  <!-- Wishlists: Hamesha dikhega -->
   <a
     href="/wishlists"
     class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/wishlists')) ? 'active' : '' %>"
@@ -126,27 +128,40 @@
     <span>Wishlists</span>
   </a>
 
-  <a
-    href="/trips"
-    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/trips')) ? 'active' : '' %>"
-  >
-    <i class="fa-solid fa-compass"></i>
-    <span>Trips</span>
-  </a>
+  <% if (currUser) { %>
+    <!-- Trips & Messages: Sirf LOGIN hone par dikhenge -->
+    <a
+      href="/trips"
+      class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/trips')) ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-compass"></i>
+      <span>Trips</span>
+    </a>
 
-  <a
-    href="/messages"
-    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/messages')) ? 'active' : '' %>"
-  >
-    <i class="fa-regular fa-message"></i>
-    <span>Messages</span>
-  </a>
+    <a
+      href="/messages"
+      class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/messages')) ? 'active' : '' %>"
+    >
+      <i class="fa-regular fa-message"></i>
+      <span>Messages</span>
+    </a>
 
-  <a
-    href="<%= currUser ? '/profile' : '/login' %>"
-    class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && (currentPath.startsWith('/profile') || currentPath.startsWith('/login'))) ? 'active' : '' %>"
-  >
-    <i class="fa-regular fa-circle-user"></i>
-    <span><%= currUser ? 'Profile' : 'Log in' %></span>
-  </a>
+    <!-- Profile: Sirf LOGIN hone par -->
+    <a
+      href="/profile"
+      class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/profile')) ? 'active' : '' %>"
+    >
+      <i class="fa-regular fa-circle-user"></i>
+      <span>Profile</span>
+    </a>
+  <% } else { %>
+    <!-- Log in: Sirf LOGOUT hone par -->
+    <a
+      href="/login"
+      class="mobile-nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/login')) ? 'active' : '' %>"
+    >
+      <i class="fa-regular fa-circle-user"></i>
+      <span>Log in</span>
+    </a>
+  <% } %>
 </nav>
