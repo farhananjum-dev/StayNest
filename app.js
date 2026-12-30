@@ -99,6 +99,11 @@ app.get("/", (req, res) => {
     res.redirect("/listings");
 });
 
+// Health-check route (UptimeRobot ping ke liye)
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
+
 // Express Routers Mount (Listings, Reviews & Users)
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
@@ -120,3 +125,4 @@ const port = process.env.PORT || 8080;
 app.listen(port, () => {
     console.log(`server is listening to port ${port}`);
 });
+
