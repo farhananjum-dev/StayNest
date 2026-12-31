@@ -95,3 +95,17 @@ MAJORPROJECT/
 ├── package.json
 ├── README.md
 └── schema.js             # Joi validation schemas
+```
+
+---
+
+## 👨‍💻 Author
+
+**Md Farhan Anjum** (`FRN`)  
+*Learn. Build. Solve. Repeat.*
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://farhananjum-dev.netlify.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-farhan-anjum-32b99a363)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/farhananjum-dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/MdFarhanAnjum07)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iamfrn07)
